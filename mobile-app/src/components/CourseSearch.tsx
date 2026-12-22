@@ -1,45 +1,112 @@
-// "Can I get into this course?" — search any course the app knows about and,
-// for KCSE learners, see straight away whether their results qualify.
-
-import React, { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+﻿import React, { useEffect, useState } from 'react';
+import {
+    ActivityIndicator,
+    Pressable,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import {
-    checkCourseQualification,
-    courseLevel,
-    searchCourses,
-} from '../constants/courseSearch';
-import { LEVEL_DETAILS, StudyLevel } from '../constants/kenyanInstitutions';
+    getProgrammes,
+    AdmissionsProgramme,
+} from '../../app/services/api';
 import InstitutionList from './InstitutionList';
 
 type Props = {
-    /** Search text to start with (e.g. from a tapped course card). */
     initialQuery?: string;
-    /** KCSE subject grades; leave out for CBC learners. */
     kcseGrades?: Record<string, string>;
     certificateMeanGrade?: string;
     isCbc?: boolean;
 };
 
-const LEVELS: { id: StudyLevel | 'all'; label: string }[] = [
-    { id: 'all', label: 'All' },
-    { id: 'degree', label: 'Degree' },
-    { id: 'diploma', label: 'Diploma' },
-    { id: 'certificate', label: 'Certificate' },
-    { id: 'artisan', label: 'Artisan' },
-];
+const PAGE_SIZE = 50;
 
-const PAGE = 6;
-
-export default function CourseSearch({ kcseGrades, certificateMeanGrade, isCbc, initialQuery }: Props) {
+export default function CourseSearch({
+    kcseGrades,
+    certificateMeanGrade,
+    isCbc,
+    initialQuery,
+}: Props) {
     const [query, setQuery] = useState(initialQuery ?? '');
-    const [level, setLevel] = useState<StudyLevel | 'all'>('all');
+    const [programmes, setProgrammes] = useState<AdmissionsProgramme[]>([]);
+    const [page, setPage] = useState(1);
+    const [total, setTotal] = useState(0);
     const [selected, setSelected] = useState<string | null>(null);
-    const [limit, setLimit] = useState(PAGE);
+    const [loading, setLoading] = useState(false);
+    const [loadingMore, setLoadingMore] = useState(false);
+    const [error, setError] = useState('');
 
-    const results = useMemo(() => searchCourses(query, level), [query, level]);
-    const visible = results.slice(0, limit);
+    useEffect(() => {
+        let active = true;
+
+        const timer = setTimeout(async () => {
+            setLoading(true);
+            setError('');
+            setPage(1);
+            setSelected(null);
+
+            try {
+                const response = await getProgrammes(query, 1, PAGE_SIZE);
+
+                if (!active) return;
+
+                setProgrammes(response.results ?? []);
+                setTotal(response.count ?? 0);
+            } catch (err) {
+                if (!active) return;
+                setProgrammes([]);
+                setTotal(0);
+                setError(
+                    err instanceof Error
+                        ? err.message
+                        : 'Unable to load programme records.',
+                );
+            } finally {
+                if (active) setLoading(false);
+            }
+        }, 350);
+
+        return () => {
+            active = false;
+            clearTimeout(timer);
+        };
+    }, [query]);
+
+    async function loadMore() {
+        if (loadingMore || programmes.length >= total) return;
+
+        setLoadingMore(true);
+        setError('');
+
+        try {
+            const nextPage = page + 1;
+            const response = await getProgrammes(query, nextPage, PAGE_SIZE);
+
+            setProgrammes(current => {
+                const existing = new Set(current.map(item => item.course_code));
+                return [
+                    ...current,
+                    ...(response.results ?? []).filter(
+                        item => !existing.has(item.course_code),
+                    ),
+                ];
+            });
+
+            setPage(nextPage);
+            setTotal(response.count ?? total);
+        } catch (err) {
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : 'Unable to load more programmes.',
+            );
+        } finally {
+            setLoadingMore(false);
+        }
+    }
 
     return (
         <View style={styles.card}>
@@ -48,11 +115,10 @@ export default function CourseSearch({ kcseGrades, certificateMeanGrade, isCbc, 
                     <Ionicons name="search" size={18} color={C.accent} />
                 </View>
                 <View style={{ flex: 1 }}>
-                    <Text style={styles.title}>Can I get into…?</Text>
+                    <Text style={styles.title}>Find an institution programme</Text>
                     <Text style={styles.subtitle}>
-                        {kcseGrades
-                            ? 'Search any course to check it against your KCSE results.'
-                            : 'Search any course to see its level and where it is offered.'}
+                        Search verified programme records and see
+                        the institutions listed for each programme.
                     </Text>
                 </View>
             </View>
@@ -61,11 +127,8 @@ export default function CourseSearch({ kcseGrades, certificateMeanGrade, isCbc, 
                 <Ionicons name="search-outline" size={18} color={C.muted} />
                 <TextInput
                     value={query}
-                    onChangeText={(text) => {
-                        setQuery(text);
-                        setLimit(PAGE);
-                    }}
-                    placeholder="e.g. nursing, law, computer science"
+                    onChangeText={setQuery}
+                    placeholder="Search course name or programme code"
                     placeholderTextColor={C.muted}
                     style={styles.input}
                     returnKeyType="search"
@@ -78,109 +141,116 @@ export default function CourseSearch({ kcseGrades, certificateMeanGrade, isCbc, 
                 )}
             </View>
 
-            <View style={styles.levels}>
-                {LEVELS.map((item) => (
-                    <Pressable
-                        key={item.id}
-                        onPress={() => {
-                            setLevel(item.id);
-                            setLimit(PAGE);
-                        }}
-                        style={[styles.levelChip, level === item.id && styles.levelChipOn]}
-                    >
-                        <Text style={[styles.levelText, level === item.id && styles.levelTextOn]}>
-                            {item.label}
-                        </Text>
-                    </Pressable>
-                ))}
-            </View>
+            <Text style={styles.source}>
+                Sources: TVETA and additional official programme records
+            </Text>
 
-            {results.length === 0 ? (
-                <Text style={styles.empty}>
-                    No course matches “{query}”. Try a shorter word such as “nurs” or “engin”.
-                </Text>
-            ) : (
-                visible.map((course) => (
-                    <CourseRow
-                        key={course}
-                        course={course}
-                        open={selected === course}
-                        onPress={() => setSelected(selected === course ? null : course)}
-                        kcseGrades={kcseGrades}
-                        certificateMeanGrade={certificateMeanGrade}
-                        isCbc={isCbc}
-                    />
-                ))
-            )}
-
-            {results.length > limit && (
-                <Pressable onPress={() => setLimit(limit + PAGE)} style={styles.more}>
-                    <Text style={styles.moreText}>
-                        Show more ({results.length - limit} left)
-                    </Text>
-                </Pressable>
-            )}
-        </View>
-    );
-}
-
-function CourseRow({
-    course,
-    open,
-    onPress,
-    kcseGrades,
-    certificateMeanGrade,
-    isCbc,
-}: {
-    course: string;
-    open: boolean;
-    onPress: () => void;
-    kcseGrades?: Record<string, string>;
-    certificateMeanGrade?: string;
-    isCbc?: boolean;
-}) {
-    const check = useMemo(
-        () => (kcseGrades ? checkCourseQualification(course, kcseGrades, certificateMeanGrade) : null),
-        [course, kcseGrades, certificateMeanGrade],
-    );
-    const level = courseLevel(course);
-
-    const badge = check
-        ? check.verdict === 'yes'
-            ? { text: `Qualify · ${check.qualifyingInstitutions}/${check.totalInstitutions}`, color: C.good }
-            : check.verdict === 'close'
-              ? { text: 'Very close', color: C.warn }
-              : { text: 'Not yet', color: C.bad }
-        : null;
-
-    let detail = LEVEL_DETAILS[level].label;
-    if (check?.cluster?.eligible) detail += ` · your cluster points ${check.cluster.points.toFixed(1)}`;
-    else if (check && level === 'degree' && check.cluster && !check.cluster.eligible)
-        detail += check.cluster.missing ? ` · needs ${check.cluster.missing}` : '';
-    else if (check) detail += ` · minimum ${check.minimumMeanGrade}, you have ${check.meanGrade ?? '—'}`;
-
-    return (
-        <View style={styles.rowWrap}>
-            <Pressable onPress={onPress} style={styles.row}>
-                <View style={{ flex: 1 }}>
-                    <Text style={styles.course}>{course}</Text>
-                    <Text style={styles.detail}>{detail}</Text>
+            {loading && (
+                <View style={styles.status}>
+                    <ActivityIndicator color={C.accent} />
+                    <Text style={styles.statusText}>Loading official programmes…</Text>
                 </View>
-                {badge && (
-                    <View style={[styles.badge, { borderColor: badge.color }]}>
-                        <Text style={[styles.badgeText, { color: badge.color }]}>{badge.text}</Text>
-                    </View>
-                )}
-                <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={17} color={C.muted} />
-            </Pressable>
-            {open && (
-                <InstitutionList
-                    course={course}
-                    kcseGrades={kcseGrades}
-                    certificateMeanGrade={certificateMeanGrade}
-                    isCbc={isCbc}
-                />
             )}
+
+            {!loading && !!error && (
+                <View style={styles.messageBox}>
+                    <Text style={styles.error}>{error}</Text>
+                    <Pressable onPress={() => setQuery(value => value + ' ')}>
+                        <Text style={styles.retry}>Retry search</Text>
+                    </Pressable>
+                </View>
+            )}
+
+            {!loading && !error && programmes.length === 0 && (
+                <Text style={styles.empty}>
+                    No programme records match this search. Try another
+                    course name or programme code.
+                </Text>
+            )}
+
+            {!loading && !error && programmes.length > 0 && (
+                <>
+                    <Text style={styles.resultCount}>
+                        Showing {programmes.length} of {total} matching programme records
+                    </Text>
+
+                    {programmes.map(programme => (
+                        <View key={programme.course_code} style={styles.rowWrap}>
+                            <Pressable
+                                onPress={() =>
+                                    setSelected(
+                                        selected === programme.course_code
+                                            ? null
+                                            : programme.course_code,
+                                    )
+                                }
+                                style={styles.row}
+                            >
+                                <View style={{ flex: 1 }}>
+                                    <Text style={styles.course}>
+                                        {programme.course_name}
+                                    </Text>
+                                    <Text style={styles.detail}>
+                                        Code: {programme.course_code}
+                                        {'  ·  '}
+                                        {programme.qualification_level || 'Level not stated'}
+                                    </Text>
+                                    <Text style={styles.detail}>
+                                        {programme.institution_count} listed institution(s) · {programme.sector || 'TVET'}
+                                    </Text>
+                                </View>
+
+                                <View style={styles.badge}>
+                                    <Text style={styles.badgeText}>
+                                        Eligibility unverified
+                                    </Text>
+                                </View>
+
+                                <Ionicons
+                                    name={
+                                        selected === programme.course_code
+                                            ? 'chevron-up'
+                                            : 'chevron-down'
+                                    }
+                                    size={17}
+                                    color={C.muted}
+                                />
+                            </Pressable>
+
+                            {selected === programme.course_code && (
+                                <InstitutionList
+                                    programme={programme}
+                                    kcseGrades={kcseGrades}
+                                    certificateMeanGrade={certificateMeanGrade}
+                                    isCbc={isCbc}
+                                />
+                            )}
+                        </View>
+                    ))}
+
+                    {programmes.length < total && (
+                        <Pressable
+                            onPress={loadMore}
+                            disabled={loadingMore}
+                            style={styles.more}
+                        >
+                            {loadingMore ? (
+                                <ActivityIndicator color={C.accent} />
+                            ) : (
+                                <Text style={styles.moreText}>
+                                    Load more programmes
+                                </Text>
+                            )}
+                        </Pressable>
+                    )}
+                </>
+            )}
+
+            <Text style={styles.disclaimer}>
+                A source listing confirms only the information recorded for that programme.
+                It does not confirm your personal KCSE admission eligibility.
+                Check current entry requirements with the institution before applying.
+            </Text>
         </View>
     );
 }
@@ -193,7 +263,6 @@ const C = {
     body: '#4C4860',
     muted: '#8A869A',
     accent: '#5B47E0',
-    good: '#14855F',
     warn: '#B46514',
     bad: '#E0574A',
 };
@@ -228,24 +297,21 @@ const styles = StyleSheet.create({
         height: 46,
     },
     input: { flex: 1, color: C.text, fontSize: 13, fontFamily: 'Poppins_400Regular' },
-    levels: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10, marginBottom: 6 },
-    levelChip: {
-        paddingHorizontal: 11,
-        paddingVertical: 6,
-        borderRadius: 999,
-        borderWidth: 1,
-        borderColor: C.border,
-    },
-    levelChipOn: { backgroundColor: '#5B47E0', borderColor: '#5B47E0' },
-    levelText: { color: C.body, fontSize: 11, fontFamily: 'Poppins_500Medium' },
-    levelTextOn: { color: '#FFFFFF' },
-    empty: { color: C.muted, fontSize: 12, lineHeight: 18, marginTop: 10, fontFamily: 'Poppins_400Regular' },
+    source: { color: C.muted, fontSize: 10, marginTop: 9, fontFamily: 'Poppins_400Regular' },
+    status: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingVertical: 18 },
+    statusText: { color: C.muted, fontSize: 12, fontFamily: 'Poppins_400Regular' },
+    messageBox: { paddingVertical: 12 },
+    error: { color: C.bad, fontSize: 12, lineHeight: 18 },
+    retry: { color: C.accent, marginTop: 8, fontSize: 12, fontFamily: 'Poppins_600SemiBold' },
+    empty: { color: C.muted, fontSize: 12, lineHeight: 18, marginTop: 12, fontFamily: 'Poppins_400Regular' },
+    resultCount: { color: C.muted, fontSize: 10, marginVertical: 10, fontFamily: 'Poppins_400Regular' },
     rowWrap: { borderTopWidth: 1, borderTopColor: '#ECE9F3' },
     row: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 11 },
     course: { color: C.text, fontSize: 13, lineHeight: 18, fontFamily: 'Poppins_500Medium' },
-    detail: { color: C.muted, fontSize: 10.5, marginTop: 2, fontFamily: 'Poppins_400Regular' },
-    badge: { borderWidth: 1, borderRadius: 9, paddingHorizontal: 7, paddingVertical: 3 },
-    badgeText: { fontSize: 10, fontFamily: 'Poppins_600SemiBold' },
-    more: { paddingTop: 10, alignItems: 'center', borderTopWidth: 1, borderTopColor: '#ECE9F3' },
+    detail: { color: C.muted, fontSize: 10, marginTop: 2, fontFamily: 'Poppins_400Regular' },
+    badge: { borderWidth: 1, borderColor: '#B46514', borderRadius: 9, paddingHorizontal: 7, paddingVertical: 3 },
+    badgeText: { color: '#B46514', fontSize: 9, fontFamily: 'Poppins_600SemiBold' },
+    more: { paddingTop: 12, alignItems: 'center', borderTopWidth: 1, borderTopColor: '#ECE9F3' },
     moreText: { color: C.accent, fontSize: 12, fontFamily: 'Poppins_600SemiBold' },
+    disclaimer: { color: C.muted, fontSize: 10, lineHeight: 15, marginTop: 12, fontFamily: 'Poppins_400Regular' },
 });

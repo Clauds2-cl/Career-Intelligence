@@ -320,7 +320,7 @@ export default function AcademicScreen() {
                         Tell us about your <Accent>education</Accent>.
                     </PageTitle>
                     <Text style={styles.subtitle}>
-                        We'll use this alongside your interests, strengths and personality.
+                        We&apos;ll use this alongside your interests, strengths and personality.
                     </Text>
 
                         {isSchoolJourney && (

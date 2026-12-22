@@ -1,4 +1,4 @@
-
+﻿
 import * as SecureStore from "expo-secure-store";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
@@ -410,3 +410,66 @@ export async function logoutStudent(): Promise<void> {
         await credentialStore.remove(USER_ID_KEY);
     }
 }
+
+// Official TVETA programme data.
+export interface ProgrammeInstitution {
+    institution_name?: string;
+    name?: string;
+    registration_number?: string;
+    category?: string;
+    type?: string;
+    county?: string;
+    licence_expiry?: string;
+    detail_url?: string;
+    source?: string;
+    [key: string]: unknown;
+}
+
+export interface AdmissionsProgramme {
+    course_code: string;
+    course_name: string;
+    qualification_level: string;
+    examining_body: string;
+    institution_count: number;
+    institutions: ProgrammeInstitution[];
+    source_url: string;
+    source_name: string;
+    verified_at: string;
+    admission_requirements: Record<string, unknown>;
+    requirements_status: string;
+    eligibility_status: string;
+    sector?: string;
+}
+
+export interface AdmissionsProgrammeResponse {
+    count: number;
+    page: number;
+    page_size: number;
+    source: string;
+    results: AdmissionsProgramme[];
+}
+
+export async function getProgrammes(
+    search = "",
+    page = 1,
+    pageSize = 50,
+): Promise<AdmissionsProgrammeResponse> {
+    const params = new URLSearchParams({
+        page: String(page),
+        page_size: String(pageSize),
+    });
+
+    if (search.trim()) {
+        params.set("search", search.trim());
+    }
+
+    return request<AdmissionsProgrammeResponse>(
+        `/api/admissions/programmes/?${params.toString()}`,
+    );
+}
+
+// Backward-compatible aliases for existing TVET-specific screens.
+export type TVETInstitution = ProgrammeInstitution;
+export type TVETProgramme = AdmissionsProgramme;
+export type TVETProgrammeResponse = AdmissionsProgrammeResponse;
+export const getTVETProgrammes = getProgrammes;

@@ -1,0 +1,4270 @@
+[
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 1,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-OPTOMETRY-CONTACT-LENSES",
+    "programme_name": "Optometry (Contact Lenses)",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.467Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 2,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-DIAGNOSTIC-EQUIPMENT",
+    "programme_name": "Diagnostic Equipment",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.467Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 3,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-DIALYSIS",
+    "programme_name": "Dialysis",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.479Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 4,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-THERAPEUTIC-EQUIPMENT",
+    "programme_name": "Therapeutic Equipment",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.485Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 5,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-OCCUPATIONAL-THERAPY-RENAL-REHABILITATION",
+    "programme_name": "Occupational Therapy (Renal Rehabilitation)",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.491Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 6,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-COMMUNITY-BASED-REHABILITATION-OCCUPATIONAL-THERAPY",
+    "programme_name": "Community Based Rehabilitation (Occupational Therapy)",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.495Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 7,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-ORTHOPAEDIC-TECHNOLOGY-ORTHOTICS",
+    "programme_name": "Orthopaedic Technology (Orthotics)",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.495Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 8,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-ORTHOPAEDIC-TECHNOLOGY-PROSTHETICS",
+    "programme_name": "Orthopaedic Technology (Prosthetics)",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.510Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 9,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-ORTHOPAEDIC-MANUAL-THERAPY",
+    "programme_name": "Orthopaedic Manual Therapy",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.510Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 10,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-WOMEN-HEALTH-AND-PELVIC-REHABILITATION",
+    "programme_name": "Women Health and Pelvic Rehabilitation",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.510Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 11,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-NEURO-REHABILITATION",
+    "programme_name": "Neuro-Rehabilitation",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.510Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 12,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-HEALTH-EDUCATION-PROMOTION",
+    "programme_name": "Health Education & Promotion",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.528Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 13,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-RENAL-NUTRITION",
+    "programme_name": "Renal Nutrition",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.528Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 14,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-FOOD-SCIENCE-AND-INSPECTION",
+    "programme_name": "Food Science and Inspection",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.539Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 15,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-SOLID-WASTE-MANAGEMENT",
+    "programme_name": "Solid Waste Management",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.546Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 16,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-MEDICAL-SOCIAL-WORK-GENDER-BASED-VIOLENCE",
+    "programme_name": "Medical Social Work (Gender Based Violence)",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.552Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 17,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-OCCUPATIONAL-HEALTH-AND-SAFETY",
+    "programme_name": "Occupational Health and Safety",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.556Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 18,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-EPIDEMIOLOGY",
+    "programme_name": "Epidemiology",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.563Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 19,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-RADIOGRAPHY-AND-IMAGING-ULTRASONOGRAPHY",
+    "programme_name": "Radiography and Imaging Ultrasonography",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.563Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 20,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-RADIATION-THERAPY",
+    "programme_name": "Radiation Therapy",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.576Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 21,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-COMPUTED-TOMOGRAPHY",
+    "programme_name": "Computed Tomography",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.576Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 22,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-MAGNETIC-RESONANCE-IMAGING",
+    "programme_name": "Magnetic Resonance Imaging",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.590Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 23,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-MEDICAL-LABORATORY-SCIENCE",
+    "programme_name": "Medical Laboratory Science",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.598Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 24,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-HEALTH-PROFESSIONS-EDUCATION",
+    "programme_name": "Health Professions Education",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.606Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 25,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-HEALTH-SYSTEMS-MANAGEMENT-DISTANCE-LEARNING",
+    "programme_name": "Health Systems Management (Distance Learning)",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.606Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 26,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-CLINICAL-PHARMACY",
+    "programme_name": "Clinical Pharmacy",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.606Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 27,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-RENAL-PHARMACY",
+    "programme_name": "Renal Pharmacy",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.621Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 28,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-FAMILY-HEALTH-NURSING-DISTANCE-LEARNING",
+    "programme_name": "Family Health Nursing (Distance Learning)",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.621Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 29,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-PERIOPERATIVE-NURSING",
+    "programme_name": "Perioperative Nursing",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.621Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 30,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-PALLIATIVE-CARE-NURSING",
+    "programme_name": "Palliative Care Nursing",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.639Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 31,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-NEPHROLOGY-NURSING",
+    "programme_name": "Nephrology Nursing",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.649Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 32,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-OPHTHALMIC-NURSING",
+    "programme_name": "Ophthalmic Nursing",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.653Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 33,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-PSYCHIATRIC-NURSING",
+    "programme_name": "Psychiatric Nursing",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.653Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 34,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-PEDIATRIC-NURSING",
+    "programme_name": "Pediatric Nursing",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.661Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 35,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-CRITICAL-CARE-NURSING",
+    "programme_name": "Critical Care Nursing",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.670Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 36,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-KENYA-REGISTERED-NURSE-ANAESTHESIA",
+    "programme_name": "Kenya Registered Nurse Anaesthesia",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.670Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 37,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-ORTHOPAEDIC-TRAUMA-MEDICINE",
+    "programme_name": "Orthopaedic Trauma Medicine",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.678Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 38,
+  "fields": {
+    "programme_code": "KMTC-WEB-HD-ORTHOPAEDIC-TRAUMA-MEDICINE-PAEDIATRICS",
+    "programme_name": "Orthopaedic & Trauma Medicine (Paediatrics)",
+    "qualification_level": "Higher Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.678Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states applicants should hold a relevant basic diploma and have at least two years of work experience; course-specific requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 39,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-DENTAL-TECHNOLOGY",
+    "programme_name": "Dental Technology",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.686Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "chemistry"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "metalwork",
+            "physics",
+            "physical_sciences",
+            "chemistry",
+            "mathematics",
+            "technical_drawing"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 40,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-OPTOMETRY",
+    "programme_name": "Optometry",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.697Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "mathematics"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 41,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-MEDICAL-ENGINEERING",
+    "programme_name": "Medical Engineering",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.697Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "mathematics"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences",
+            "chemistry",
+            "electricity",
+            "metalwork",
+            "technical_drawing"
+          ],
+          "minimum_grade": "D+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 42,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-OCCUPATIONAL-THERAPY",
+    "programme_name": "Occupational Therapy",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.697Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "chemistry",
+            "mathematics",
+            "agriculture",
+            "home_science"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 43,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-ORTHOPAEDIC-TECHNOLOGY",
+    "programme_name": "Orthopaedic Technology",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.714Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "chemistry",
+            "woodwork",
+            "metalwork",
+            "technical_drawing",
+            "mathematics"
+          ],
+          "min_count": 2,
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 44,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-PHYSIOTHERAPY",
+    "programme_name": "Physiotherapy",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.718Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "mathematics",
+            "physics",
+            "physical_sciences"
+          ],
+          "min_count": 2,
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 45,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-HEALTH-PROMOTION",
+    "programme_name": "Health Promotion",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.726Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "mathematics",
+            "physics",
+            "physical_sciences",
+            "chemistry"
+          ],
+          "minimum_grade": "D+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 46,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-COMMUNITY-HEALTH",
+    "programme_name": "Community Health",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.726Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D+"
+        },
+        {
+          "any_of": [
+            "mathematics",
+            "chemistry",
+            "home_science",
+            "agriculture",
+            "physics",
+            "physical_sciences"
+          ],
+          "minimum_grade": "D"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 47,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-COMMUNITY-ORAL-HEALTH",
+    "programme_name": "Community Oral Health",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.726Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "chemistry",
+            "mathematics"
+          ],
+          "min_count": 2,
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 48,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-NUTRITION-AND-DIETETICS",
+    "programme_name": "Nutrition and Dietetics",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.742Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "D+"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D+"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "physical_sciences"
+          ],
+          "minimum_grade": "D+"
+        },
+        {
+          "any_of": [
+            "home_science",
+            "agriculture",
+            "mathematics",
+            "physics",
+            "physical_sciences",
+            "general_science"
+          ],
+          "minimum_grade": "D"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C-"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 49,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-PUBLIC-HEALTH",
+    "programme_name": "Public Health",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.742Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "mathematics"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "chemistry"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 50,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-MEDICAL-SOCIAL-WORK",
+    "programme_name": "Medical Social Work",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.757Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D+"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "physics",
+            "physical_sciences",
+            "mathematics",
+            "home_science",
+            "agriculture",
+            "business_studies",
+            "geography",
+            "history",
+            "cre",
+            "ire"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 51,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-RADIOGRAPHY-AND-IMAGING",
+    "programme_name": "Radiography and Imaging",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.759Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "mathematics",
+            "chemistry"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 52,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-MEDICAL-LABORATORY-SCIENCES",
+    "programme_name": "Medical Laboratory Sciences",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.759Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "mathematics"
+          ],
+          "minimum_grade": "C"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 53,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-HEALTH-RECORDS-AND-INFORMATION-TECHNOLOGY",
+    "programme_name": "Health Records and Information Technology",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.773Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "mathematics"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D+"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "chemistry",
+            "computer_studies",
+            "agriculture",
+            "home_science",
+            "economics",
+            "geography",
+            "commerce",
+            "business_studies"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 54,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-PHARMACY",
+    "programme_name": "Pharmacy",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.773Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "mathematics"
+          ],
+          "minimum_grade": "C"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 55,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-COMMUNITY-HEALTH-NURSING",
+    "programme_name": "Community Health Nursing",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.773Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "physics",
+            "physical_sciences",
+            "mathematics"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 56,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-KENYA-REGISTERED-NURSING-AND-MIDWIFERY",
+    "programme_name": "Kenya Registered Nursing and Midwifery",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.789Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "physics",
+            "physical_sciences",
+            "mathematics"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 57,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-REGISTERED-NURSING-MENTAL-HEALTH-PSYCHIATRY",
+    "programme_name": "Registered Nursing Mental Health & Psychiatry",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.789Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "physics",
+            "physical_sciences",
+            "mathematics"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 58,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-HEALTH-COUNSELING",
+    "programme_name": "Health Counseling",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.789Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D+"
+        },
+        {
+          "any_of": [
+            "religious_education",
+            "history",
+            "cre",
+            "ire"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 59,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-CLINICAL-MEDICINE-AND-SURGERY",
+    "programme_name": "Clinical Medicine and Surgery",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.805Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "mathematics",
+            "physics",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 60,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-EMERGENCY-MEDICAL-TECHNICIAN",
+    "programme_name": "Emergency Medical Technician",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.805Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 61,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-MORTUARY-SCIENCE",
+    "programme_name": "Mortuary Science",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.821Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C-"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 62,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-ORTHOPAEDIC-TRAUMA-MEDICINE-PAEDIATRICS",
+    "programme_name": "Orthopaedic & Trauma Medicine (Paediatrics)",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.821Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC page states a general minimum KCSE mean grade of C (or equivalent) with relevant subject combinations; course-specific subject requirements must be checked in the current booklet or intake advert."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 63,
+  "fields": {
+    "programme_code": "KMTC-WEB-DIP-KENYA-REGISTERED-NURSING",
+    "programme_name": "Kenya Registered Nursing",
+    "qualification_level": "Diploma",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.821Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "physics",
+            "physical_sciences",
+            "mathematics"
+          ],
+          "minimum_grade": "C-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 64,
+  "fields": {
+    "programme_code": "KMTC-WEB-CERT-MEDICAL-ENGINEERING",
+    "programme_name": "Medical Engineering",
+    "qualification_level": "Certificate",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.836Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "D+"
+        },
+        {
+          "any_of": [
+            "mathematics"
+          ],
+          "minimum_grade": "D"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "chemistry",
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D-"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "D+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 65,
+  "fields": {
+    "programme_code": "KMTC-WEB-CERT-COMMUNITY-HEALTH-ASSISTANT",
+    "programme_name": "Community Health Assistant",
+    "qualification_level": "Certificate",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.836Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "D+"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D"
+        },
+        {
+          "any_of": [
+            "mathematics",
+            "chemistry",
+            "physics",
+            "physical_sciences",
+            "agriculture",
+            "home_science"
+          ],
+          "minimum_grade": "D"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C-"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 66,
+  "fields": {
+    "programme_code": "KMTC-WEB-CERT-NUTRITION-AND-DIETETICS",
+    "programme_name": "Nutrition and Dietetics",
+    "qualification_level": "Certificate",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.850Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "D+"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D"
+        },
+        {
+          "any_of": [
+            "home_science",
+            "physics",
+            "physical_sciences",
+            "agriculture",
+            "mathematics",
+            "general_science"
+          ],
+          "minimum_grade": "D"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "D+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 67,
+  "fields": {
+    "programme_code": "KMTC-WEB-CERT-PUBLIC-HEALTH",
+    "programme_name": "Public Health",
+    "qualification_level": "Certificate",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.852Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "chemistry",
+            "mathematics"
+          ],
+          "minimum_grade": "D"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C-"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 68,
+  "fields": {
+    "programme_code": "KMTC-WEB-CERT-HEALTH-RECORDS-AND-INFORMATION",
+    "programme_name": "Health Records and Information",
+    "qualification_level": "Certificate",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.861Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D"
+        },
+        {
+          "any_of": [
+            "mathematics"
+          ],
+          "minimum_grade": "D-"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences",
+            "chemistry",
+            "general_science",
+            "computer_studies",
+            "agriculture",
+            "home_science",
+            "economics",
+            "geography",
+            "commerce",
+            "business_studies"
+          ],
+          "minimum_grade": "D+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C-"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 69,
+  "fields": {
+    "programme_code": "KMTC-WEB-CERT-COMMUNITY-HEALTH-NURSING",
+    "programme_name": "Community Health Nursing",
+    "qualification_level": "Certificate",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.863Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C-"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "physics",
+            "physical_sciences",
+            "mathematics"
+          ],
+          "minimum_grade": "D+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C-"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 70,
+  "fields": {
+    "programme_code": "KMTC-WEB-CERT-EMERGENCY-MEDICAL-TECHNICIAN",
+    "programme_name": "Emergency Medical Technician",
+    "qualification_level": "Certificate",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+    "source_name": "KMTC March 2026 pre-service intake advertisement",
+    "verified_at": "2026-12-21T18:46:07.868Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://kmtc.ac.ke/phocadownloadpap/academic-docs/PRESERVICE%20ADVERTISEMENT%20MARCH%202026%20%20.pdf",
+      "source_name": "KMTC March 2026 pre-service intake advertisement",
+      "source_period": "March 2026 intake",
+      "subject_rules": [
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "D"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C-"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 71,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-HIV-TRAINING-AND-COUNSELING-SERVICES-HTS",
+    "programme_name": "HIV Training and Counseling services (HTS)",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.868Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 72,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-ADHERENCE-COUNSELING",
+    "programme_name": "Adherence Counseling",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.868Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 73,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-ECHOCARDIOGRAPHY",
+    "programme_name": "Echocardiography",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.884Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 74,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-MONITORING-EVALUATION",
+    "programme_name": "Monitoring & Evaluation",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.884Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 75,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-INTEGRATED-BLS-FIRST-AID",
+    "programme_name": "Integrated BLS/First Aid",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.884Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 76,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-SAFE-PHLEBOTOMY",
+    "programme_name": "Safe Phlebotomy",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.884Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 77,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-POINT-OF-CARE-ULTRASOUND-FOR-MIDWIVES",
+    "programme_name": "Point of Care Ultrasound for Midwives",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.900Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 78,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-REGIONAL-ANAESTHESIA-AND-ACUTE-PAIN-MANAGEMENT",
+    "programme_name": "Regional Anaesthesia and Acute Pain Management",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.900Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 79,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-UPPER-EXTREMITY-SPLINTING-IN-OCCUPATIONAL-THERAPY",
+    "programme_name": "Upper Extremity Splinting in Occupational Therapy",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.900Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 80,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-COMMUNITY-MENTAL-HEALTH",
+    "programme_name": "Community Mental Health",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.915Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 81,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-SIGN-LANGUAGE-FOR-HEALTH-WORKERS",
+    "programme_name": "Sign Language for Health Workers",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.915Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 82,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-BASIC-OCCUPATIONAL-HEALTH-AND-SAFETY",
+    "programme_name": "Basic Occupational Health and Safety",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.915Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 83,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-NCLEX-RNR",
+    "programme_name": "NCLEX-RNR",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.915Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 84,
+  "fields": {
+    "programme_code": "KMTC-WEB-SHORT-HEALTH-CARE-SUPPORT-ASSISTANT",
+    "programme_name": "Health Care Support Assistant",
+    "qualification_level": "Short course",
+    "sector": "medical",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "campus": "Not specified on the summary page",
+        "institution_name": "Kenya Medical Training College (KMTC)"
+      }
+    ],
+    "source_url": "https://kmtc.ac.ke/study/academic-programmes",
+    "source_name": "KMTC official academic programmes page",
+    "verified_at": "2026-12-21T18:46:07.931Z",
+    "admission_requirements": {
+      "source_note": "Internal import key, not an official KMTC programme code.",
+      "requirements_scope": "General level summary only; not a course-specific eligibility decision.",
+      "published_general_summary": "The KMTC summary page lists this short course but does not provide its specific entry requirements."
+    },
+    "requirements_status": "not_verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 85,
+  "fields": {
+    "programme_code": "1057101",
+    "programme_name": "BACHELOR OF ARTS",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nakuru",
+        "institution_code": "1057",
+        "institution_name": "EGERTON UNIVERSITY",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/5822/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.582Z",
+    "admission_requirements": {
+      "notes": "KUCCPS lists no additional minimum subject requirements on the programme page; the general degree minimum mean grade is C+.",
+      "source_url": "https://students.kuccps.net/programmes/detail/5822/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 86,
+  "fields": {
+    "programme_code": "1057107",
+    "programme_name": "BACHELOR OF SCIENCE (ACTUARIAL SCIENCE)",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nakuru",
+        "institution_code": "1057",
+        "institution_name": "EGERTON UNIVERSITY",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1010/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.582Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1010/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a"
+          ],
+          "minimum_grade": "C+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 87,
+  "fields": {
+    "programme_code": "1057115",
+    "programme_name": "BACHELOR OF SCIENCE (COMPUTER SCIENCE)",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nakuru",
+        "institution_code": "1057",
+        "institution_name": "EGERTON UNIVERSITY",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1036/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.592Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1036/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 88,
+  "fields": {
+    "programme_code": "1057116",
+    "programme_name": "BACHELOR OF SCIENCE IN CIVIL ENGINEERING",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nakuru",
+        "institution_code": "1057",
+        "institution_name": "EGERTON UNIVERSITY",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1038/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.592Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1038/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "chemistry"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 89,
+  "fields": {
+    "programme_code": "1057124",
+    "programme_name": "BACHELOR OF SCIENCE (FOOD SCIENCE & TECHNOLOGY)",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nakuru",
+        "institution_code": "1057",
+        "institution_name": "EGERTON UNIVERSITY",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1065/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.592Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1065/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "chemistry",
+            "home_science",
+            "agriculture"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a",
+            "physics"
+          ],
+          "minimum_grade": "C"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 90,
+  "fields": {
+    "programme_code": "1080107",
+    "programme_name": "BACHELOR OF SCIENCE IN ACTUARIAL SCIENCE",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nairobi",
+        "institution_code": "1080",
+        "institution_name": "CO-OPERATIVE UNIVERSITY OF KENYA",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1010/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.592Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1010/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a"
+          ],
+          "minimum_grade": "C+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 91,
+  "fields": {
+    "programme_code": "1080133",
+    "programme_name": "BACHELOR OF COMMERCE (B.COM)",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nairobi",
+        "institution_code": "1080",
+        "institution_name": "CO-OPERATIVE UNIVERSITY OF KENYA",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1085/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.608Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1085/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            {
+              "subject": "mathematics_a",
+              "minimum_grade": "C+"
+            },
+            {
+              "subject": "mathematics_b",
+              "minimum_grade": "C"
+            }
+          ]
+        },
+        {
+          "any_of": [
+            "business_studies",
+            "bst"
+          ],
+          "minimum_grade": "C+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 92,
+  "fields": {
+    "programme_code": "1061115",
+    "programme_name": "BACHELOR OF SCIENCE IN COMPUTER SCIENCE",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nakuru",
+        "institution_code": "1061",
+        "institution_name": "KABARAK UNIVERSITY",
+        "institution_type": "PRIVATE"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1036/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.608Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1036/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 93,
+  "fields": {
+    "programme_code": "1061129",
+    "programme_name": "BACHELOR OF PHARMACY",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nakuru",
+        "institution_code": "1061",
+        "institution_name": "KABARAK UNIVERSITY",
+        "institution_type": "PRIVATE"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1074/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.608Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1074/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "chemistry"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a",
+            "physics"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 94,
+  "fields": {
+    "programme_code": "1061132",
+    "programme_name": "BACHELOR OF SCIENCE IN NURSING",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nakuru",
+        "institution_code": "1061",
+        "institution_name": "KABARAK UNIVERSITY",
+        "institution_type": "PRIVATE"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1083/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.624Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1083/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "biology",
+            "biological_sciences"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "chemistry"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a",
+            "physics"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 95,
+  "fields": {
+    "programme_code": "1061135",
+    "programme_name": "BACHELOR OF EDUCATION (ARTS)",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nakuru",
+        "institution_code": "1061",
+        "institution_name": "KABARAK UNIVERSITY",
+        "institution_type": "PRIVATE"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1092/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.624Z",
+    "admission_requirements": {
+      "notes": "KUCCPS programme page lists two minimum subject requirements at C+ within the stated teaching-subject group. Check the current placement portal for the exact teaching-subject combination.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1092/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "english",
+            "kiswahili",
+            "mathematics_a",
+            "mathematics_b",
+            "biology",
+            "physics",
+            "chemistry",
+            "general_science",
+            "geography",
+            "history",
+            "cre",
+            "ire",
+            "hre",
+            "home_science",
+            "agriculture",
+            "art_and_design",
+            "computer_studies",
+            "french",
+            "german",
+            "arabic",
+            "music",
+            "business_studies"
+          ],
+          "min_count": 2,
+          "minimum_grade": "C+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 96,
+  "fields": {
+    "programme_code": "1263102",
+    "programme_name": "BACHELOR OF ARCHITECTURAL STUDIES/BACHELOR OF ARCHITECTURE",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nairobi",
+        "institution_code": "1263",
+        "institution_name": "UNIVERSITY OF NAIROBI",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1003/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.624Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1003/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 97,
+  "fields": {
+    "programme_code": "1263103",
+    "programme_name": "BACHELOR OF QUANTITY SURVEYING",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nairobi",
+        "institution_code": "1263",
+        "institution_name": "UNIVERSITY OF NAIROBI",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1005/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.640Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1005/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "physics",
+            "physical_sciences"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "english",
+            "kiswahili"
+          ],
+          "minimum_grade": "C+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 98,
+  "fields": {
+    "programme_code": "1263105",
+    "programme_name": "BACHELOR OF ARTS (DESIGN)",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nairobi",
+        "institution_code": "1263",
+        "institution_name": "UNIVERSITY OF NAIROBI",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1007/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.642Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1007/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a"
+          ],
+          "minimum_grade": "C"
+        },
+        {
+          "any_of": [
+            "english",
+            "kiswahili",
+            "kikuyu",
+            "kalenjin",
+            "kamba",
+            "luo",
+            "luhya"
+          ],
+          "minimum_grade": "C+"
+        },
+        {
+          "any_of": [
+            "geography",
+            "art_and_design",
+            "woodwork",
+            "metalwork",
+            "building_construction",
+            "power_mechanics",
+            "electricity",
+            "engineering_science",
+            "technical_drawing"
+          ],
+          "minimum_grade": "C"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 99,
+  "fields": {
+    "programme_code": "1263107",
+    "programme_name": "BACHELOR OF SCIENCE (ACTUARIAL SCIENCE)",
+    "qualification_level": "Bachelor's degree",
+    "sector": "university",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nairobi",
+        "institution_code": "1263",
+        "institution_name": "UNIVERSITY OF NAIROBI",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/1010/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:47:28.642Z",
+    "admission_requirements": {
+      "notes": "Meets the published minimum academic requirements only. Admission/placement remains subject to current vacancies, competition and institution confirmation.",
+      "source_url": "https://students.kuccps.net/programmes/detail/1010/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [
+        {
+          "any_of": [
+            "mathematics_a",
+            "math_a",
+            "mat_a"
+          ],
+          "minimum_grade": "C+"
+        }
+      ],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C+"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 100,
+  "fields": {
+    "programme_code": "4430B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Embu",
+        "institution_name": "St. Marks Teachers Training College - Kigari",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.602Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 101,
+  "fields": {
+    "programme_code": "4440B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "institution_name": "Chesta Teachers Training College",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.606Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 102,
+  "fields": {
+    "programme_code": "4445B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Mandera",
+        "institution_name": "Mandera Teachers Training College",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.609Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 103,
+  "fields": {
+    "programme_code": "4455B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nyeri",
+        "institution_name": "Kamwenja Teachers Training College",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.609Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 104,
+  "fields": {
+    "programme_code": "4480B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Nyandarua",
+        "institution_name": "Aberdare Teachers Training College",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.619Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 105,
+  "fields": {
+    "programme_code": "4500B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Kiambu",
+        "institution_name": "St. John's Teachers Training College - Kilimambogo",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.622Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 106,
+  "fields": {
+    "programme_code": "4525B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "institution_name": "Galana Teachers Training College",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.629Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 107,
+  "fields": {
+    "programme_code": "4530B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Kisumu",
+        "institution_name": "Seme Teachers College",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.629Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 108,
+  "fields": {
+    "programme_code": "4535B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Kwale",
+        "institution_name": "Kwale Teachers Training College",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.642Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 109,
+  "fields": {
+    "programme_code": "4545B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Siaya",
+        "institution_name": "Ugenya Teachers College",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.644Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 110,
+  "fields": {
+    "programme_code": "4580B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Garissa",
+        "institution_name": "Garissa Teachers Training College",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.649Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+},
+{
+  "model": "admissions.institutionprogramme",
+  "pk": 111,
+  "fields": {
+    "programme_code": "5190B59",
+    "programme_name": "Diploma in Primary Teacher Education (DPTE)",
+    "qualification_level": "Diploma",
+    "sector": "teacher_training",
+    "institution_count": 1,
+    "institutions": [
+      {
+        "county": "Wajir",
+        "institution_name": "Eldas Teachers Training College",
+        "institution_type": "PUBLIC"
+      }
+    ],
+    "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+    "source_name": "KUCCPS 2026/2027 programme requirements",
+    "verified_at": "2026-12-21T18:49:10.657Z",
+    "admission_requirements": {
+      "notes": "KUCCPS publishes a minimum mean grade of C for DPTE and lists no additional minimum subject requirements on the programme page.",
+      "source_url": "https://students.kuccps.net/programmes/detail/4991/",
+      "source_name": "KUCCPS 2026/2027 programme requirements",
+      "source_period": "2026/2027",
+      "subject_rules": [],
+      "requirement_scope": "full",
+      "minimum_mean_grade": "C"
+    },
+    "requirements_status": "verified"
+  }
+}
+]

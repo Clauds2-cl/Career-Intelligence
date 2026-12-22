@@ -1,0 +1,19 @@
+from rest_framework import serializers
+from .models import TVETProgramme
+
+class TVETProgrammeSerializer(serializers.ModelSerializer):
+    eligibility_status = serializers.SerializerMethodField()
+
+    class Meta:
+        model = TVETProgramme
+        fields = [
+            "course_code", "course_name", "qualification_level",
+            "examining_body", "institution_count", "institutions",
+            "source_url", "source_name", "verified_at",
+            "admission_requirements", "requirements_status",
+            "eligibility_status",
+        ]
+
+    def get_eligibility_status(self, obj):
+        # TVETA course approval does not establish an individual KCSE decision.
+        return "not_verified"

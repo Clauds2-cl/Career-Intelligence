@@ -1,0 +1,1193 @@
+=== BACKEND MODELS AND URLS ===
+
+
+===== C:\Users\CMN\Desktop\Claud\backend\accounts\models.py =====
+
+from django.db import models
+from django.contrib.auth.models import User
+
+
+class StudentProfile(models.Model):
+    JOURNEY_CHOICES = [
+        ("after-cbc", "After CBC"),
+        ("after-kcse", "After KCSE"),
+        ("university", "University Student"),
+        ("graduate", "Graduate"),
+    ]
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name="student_profile"
+    )
+
+    full_name = models.CharField(max_length=200)
+    age = models.PositiveIntegerField(null=True, blank=True)
+    gender = models.CharField(max_length=30, blank=True)
+
+    journey = models.CharField(
+        max_length=30,
+        choices=JOURNEY_CHOICES,
+        blank=True
+    )
+
+    qualification = models.CharField(max_length=150, blank=True)
+    course = models.CharField(max_length=200, blank=True)
+    year_of_study = models.CharField(max_length=50, blank=True)
+    kcse_grade = models.CharField(max_length=10, blank=True)
+
+    academic_information = models.JSONField(default=dict, blank=True)
+    interests = models.JSONField(default=list, blank=True)
+    skills = models.JSONField(default=list, blank=True)
+    personality_results = models.JSONField(default=dict, blank=True)
+    career_goals = models.JSONField(default=list, blank=True)
+    hobbies = models.JSONField(default=list, blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.full_name
+
+
+===== C:\Users\CMN\Desktop\Claud\backend\accounts\serializers.py =====
+import re
+
+from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from rest_framework import serializers
+
+from .models import StudentProfile
+
+
+class RegistrationSerializer(serializers.Serializer):
+    full_name = serializers.CharField(
+        max_length=200,
+        trim_whitespace=True,
+    )
+    username = serializers.CharField(
+        max_length=30,
+        min_length=3,
+        trim_whitespace=True,
+    )
+    email = serializers.EmailField(
+        required=False,
+        allow_blank=True,
+        max_length=150,
+    )
+    password = serializers.CharField(
+        write_only=True,
+        min_length=8,
+        trim_whitespace=False,
+    )
+    confirm_password = serializers.CharField(
+        write_only=True,
+        trim_whitespace=False,
+    )
+
+    def validate_full_name(self, value):
+        value = " ".join(value.split())
+
+        if not value:
+            raise serializers.ValidationError(
+                "Full name is required."
+            )
+
+        return value
+
+    def validate_username(self, value):
+        value = value.strip().lower()
+
+        if not value:
+            raise serializers.ValidationError(
+                "Username is required."
+            )
+
+        if not re.fullmatch(r"[a-zA-Z0-9._]{3,30}", value):
+            raise serializers.ValidationError(
+                "Use 3–30 characters: letters, numbers, dots or underscores."
+            )
+
+        if User.objects.filter(username__iexact=value).exists():
+            raise serializers.ValidationError(
+                "This username is already taken. Choose another one."
+            )
+
+        return value
+
+    def validate_email(self, value):
+        value = value.strip().lower()
+
+        if value and User.objects.filter(email__iexact=value).exists():
+            raise serializers.ValidationError(
+                "An account with this email already exists."
+            )
+
+        return value
+
+    def validate(self, attrs):
+        if attrs["password"] != attrs["confirm_password"]:
+            raise serializers.ValidationError({
+                "confirm_password": "Passwords do not match."
+            })
+
+        validate_password(attrs["password"])
+
+        return attrs
+
+
+class StudentProfileSerializer(serializers.ModelSerializer):
+    email = serializers.EmailField(
+        source="user.email",
+        read_only=True,
+    )
+
+    class Meta:
+        model = StudentProfile
+        fields = [
+            "full_name",
+            "email",
+            "age",
+            "gender",
+            "journey",
+            "qualification",
+            "course",
+            "year_of_study",
+            "kcse_grade",
+            "academic_information",
+            "interests",
+            "skills",
+            "personality_results",
+            "career_goals",
+            "hobbies",
+            "created_at",
+            "updated_at",
+        ]
+
+        read_only_fields = [
+            "email",
+            "created_at",
+            "updated_at",
+        ]
+
+    def validate_full_name(self, value):
+        value = " ".join(value.split())
+
+        if not value:
+            raise serializers.ValidationError(
+                "Full name cannot be empty."
+            )
+
+        return value
+
+    def validate_age(self, value):
+        if value is not None and not 1 <= value <= 120:
+            raise serializers.ValidationError(
+                "Enter a valid age."
+            )
+
+        return value
+
+    def validate_gender(self, value):
+        allowed = [
+            "",
+            "male",
+            "female",
+            "other",
+            "prefer-not-to-say",
+        ]
+
+        if value not in allowed:
+            raise serializers.ValidationError(
+                "Invalid gender selection."
+            )
+
+        return value
+
+    def validate_journey(self, value):
+        allowed = [
+            "",
+            "after-cbc",
+            "after-kcse",
+            "university",
+            "graduate",
+        ]
+
+        if value not in allowed:
+            raise serializers.ValidationError(
+                "Invalid student journey."
+            )
+
+        return value
+
+    def update(self, instance, validated_data):
+        instance = super().update(instance, validated_data)
+
+        if "full_name" in validated_data:
+            user = instance.user
+            user.first_name = instance.full_name
+            user.save(update_fields=["first_name"])
+
+        return instance
+
+
+===== C:\Users\CMN\Desktop\Claud\backend\accounts\urls.py =====
+
+from django.urls import path
+
+from . import views, admin_views
+
+
+urlpatterns = [
+    # Student authentication and profile
+    path("register/", views.register, name="register"),
+    path("login/", views.login, name="login"),
+    path("logout/", views.logout, name="logout"),
+    path("profile/", views.profile, name="profile"),
+
+    # Administrator authentication
+    path("admin-login/", views.admin_login, name="admin-login"),
+
+    # Administrator dashboard
+    path(
+        "dashboard/overview/",
+        admin_views.dashboard_overview,
+        name="admin-dashboard-overview",
+    ),
+    path(
+        "dashboard/students/",
+        admin_views.dashboard_students,
+        name="admin-dashboard-students",
+    ),
+    path(
+        "dashboard/students/<int:user_id>/",
+        admin_views.dashboard_student_detail,
+        name="admin-dashboard-student-detail",
+    ),
+    path(
+        "dashboard/analytics/",
+        admin_views.dashboard_analytics,
+        name="admin-dashboard-analytics",
+    ),
+    path(
+        "dashboard/assessments/",
+        admin_views.dashboard_assessments,
+        name="admin-dashboard-assessments",
+    ),
+    path(
+        "dashboard/cvs/",
+        admin_views.dashboard_cvs,
+        name="admin-dashboard-cvs",
+    ),
+]
+
+
+===== C:\Users\CMN\Desktop\Claud\backend\config\urls.py =====
+
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    # Django Admin
+    path("admin/", admin.site.urls),
+
+    # AI Recommendation APIs
+    path("api/recommendations/", include("recommendations.urls")),
+
+    # CV Analysis APIs
+    path("api/cv/", include("cv_analysis.urls")),
+
+    # Authentication and Student Account APIs
+    path("api/auth/", include("accounts.urls")),
+]
+
+
+===== C:\Users\CMN\Desktop\Claud\backend\cv_analysis\models.py =====
+
+import uuid
+
+from django.conf import settings
+from django.db import models
+
+
+class CVAnalysis(models.Model):
+
+    class Status(models.TextChoices):
+        UPLOADED = "uploaded", "Uploaded"
+        PROCESSING = "processing", "Processing"
+        COMPLETED = "completed", "Completed"
+        FAILED = "failed", "Failed"
+
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False
+    )
+
+    # Allows future association with a registered student.
+    # Remains optional while registration and login are postponed.
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="cv_analyses"
+    )
+
+    # Uploaded CV document
+    file = models.FileField(
+        upload_to="cv_uploads/%Y/%m/"
+    )
+    original_filename = models.CharField(max_length=255)
+    file_type = models.CharField(max_length=10)
+
+    # Extracted CV content
+    extracted_text = models.TextField(blank=True)
+    extracted_data = models.JSONField(default=dict, blank=True)
+
+    # Analysis output and improvement recommendations
+    analysis_results = models.JSONField(default=dict, blank=True)
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.UPLOADED
+    )
+
+    error_message = models.TextField(blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "CV Analysis"
+        verbose_name_plural = "CV Analyses"
+
+    def __str__(self):
+        return f"{self.original_filename} - {self.get_status_display()}"
+
+
+===== C:\Users\CMN\Desktop\Claud\backend\cv_analysis\urls.py =====
+
+from django.urls import path
+
+from .views import (
+    CVUploadView,
+    CVSkillsAssessmentView,
+    LatestCVView,
+)
+
+urlpatterns = [
+    path(
+        "upload/",
+        CVUploadView.as_view(),
+        name="cv-upload"
+    ),
+    path(
+        "skills-assessment/",
+        CVSkillsAssessmentView.as_view(),
+        name="cv-skills-assessment"
+    ),
+    path(
+        "latest/",
+        LatestCVView.as_view(),
+        name="latest-cv"
+    ),
+]
+
+
+===== C:\Users\CMN\Desktop\Claud\backend\recommendations\models.py =====
+
+from django.conf import settings
+from django.db import models
+
+from cv_analysis.models import CVAnalysis
+
+
+class AssessmentHistory(models.Model):
+
+    class AssessmentType(models.TextChoices):
+        COURSE_RECOMMENDATION = (
+            "course_recommendation",
+            "Course Recommendation"
+        )
+        CAREER_PREDICTION = (
+            "career_prediction",
+            "Career Prediction"
+        )
+        CAREER_PREDICTION_WITH_CV = (
+            "career_prediction_with_cv",
+            "Career Prediction with CV"
+        )
+        SKILL_GAP_ANALYSIS = (
+            "skill_gap_analysis",
+            "Skill Gap Analysis"
+        )
+        CV_SKILLS_ASSESSMENT = (
+            "cv_skills_assessment",
+            "CV Skills Assessment"
+        )
+        CAREER_READINESS = (
+            "career_readiness",
+            "Career Readiness Assessment"
+        )
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="assessment_history"
+    )
+
+    assessment_type = models.CharField(
+        max_length=40,
+        choices=AssessmentType.choices,
+        db_index=True
+    )
+
+    input_data = models.JSONField(default=dict)
+    result_data = models.JSONField(default=dict)
+
+    cv_analysis = models.ForeignKey(
+        CVAnalysis,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="assessment_history"
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        db_index=True
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(
+                fields=["user", "assessment_type"],
+                name="assess_user_type_idx"
+            ),
+            models.Index(
+                fields=["user", "-created_at"],
+                name="assess_user_date_idx"
+            ),
+        ]
+
+    def __str__(self):
+        return (
+            f"{self.user} - "
+            f"{self.get_assessment_type_display()} - "
+            f"{self.created_at:%Y-%m-%d %H:%M}"
+        )
+
+
+===== C:\Users\CMN\Desktop\Claud\backend\recommendations\urls.py =====
+
+from django.urls import path
+
+from . import views
+
+
+urlpatterns = [
+    path(
+        "status/",
+        views.api_status,
+        name="api_status"
+    ),
+    path(
+        "course/",
+        views.recommend_course,
+        name="recommend_course"
+    ),
+    path(
+        "career/",
+        views.predict_career,
+        name="predict_career"
+    ),
+    path(
+        "career-with-cv/",
+        views.predict_career_with_cv,
+        name="predict_career_with_cv"
+    ),
+    path(
+        "skill-gap/",
+        views.analyze_skill_gap,
+        name="analyze_skill_gap"
+    ),
+    path(
+        "readiness/",
+        views.assess_readiness,
+        name="assess_readiness"
+    ),
+    path(
+        "history/",
+        views.get_assessment_history,
+        name="assessment_history"
+    ),
+]
+
+
+=== MOBILE COURSE DATA FILES ===
+
+
+===== .\mobile-app\src\constants\courseSearch.ts =====
+// Every course the recommendation model can return, plus a search and a
+// "do I qualify?" check that reuses the KCSE and KUCCPS logic.
+
+import { effectiveMeanGrade, kcseGradePoints, KcseGrade } from './kenyanGrading';
+import {
+    getStudyField,
+    getStudyLevel,
+    StudyLevel,
+} from './kenyanInstitutions';
+import {
+    ClusterResult,
+    computeClusterPoints,
+    minimumMeanGradeFor,
+} from './kuccps';
+
+export const COURSE_CATALOG: string[] = [
+    'Bachelor of Medicine and Surgery (MBChB)',
+    'BSc Nursing',
+    'BSc Computer Science',
+    'BSc Information Technology',
+    'BSc Actuarial Science',
+    'Bachelor of Commerce',
+    'Bachelor of Commerce (Finance)',
+    'Bachelor of Procurement and Logistics',
+    'Bachelor of Laws (LLB)',
+    'Bachelor of Civil Engineering',
+    'Bachelor of Mechanical Engineering',
+    'Bachelor of Education (Arts)',
+    'Bachelor of Education (Science)',
+    'Bachelor of Physical Education',
+    'Bachelor of Social Work',
+    'BA Sociology',
+    'BA Journalism and Mass Communication',
+    'BA Film and Media Studies',
+    'BA Fine Art',
+    'Bachelor of Design',
+    'BSc Agriculture',
+    'BSc Horticulture',
+    'BSc Environmental Science',
+    'BSc Natural Resource Management',
+    'BSc Hospitality and Tourism Management',
+    'BSc Travel and Tourism Management',
+    'BSc Aviation Management',
+    'Bachelor of Air Transport Operations',
+    'BSc Sports Science',
+    'Diploma in Nursing (Community Health)',
+    'Diploma in Information Communication Technology',
+    'Diploma in Accounting',
+    'Diploma in Business Management',
+    'Diploma in Legal Studies',
+    'Diploma in Engineering (Electrical/Mechanical)',
+    'Diploma in Early Childhood Development Education',
+    'Diploma in Social Work and Community Development',
+    'Diploma in Mass Communication',
+    'Diploma in Fine Art and Design',
+    'Diploma in Agriculture',
+    'Diploma in Environmental Studies',
+    'Diploma in Hospitality and Tourism Management',
+    'Diploma in Aviation Ground Operations',
+    'Diploma in Sports Science',
+    'Certificate in Nursing (Community Health)',
+    'Certificate in Information Communication Technology',
+    'Certificate in Accounting',
+    'Certificate in Business Management',
+    'Certificate in Legal Studies',
+    'Certificate in Engineering (Electrical/Mechanical)',
+    'Certificate in Early Childhood Development Education',
+    'Certificate in Social Work and Community Development',
+    'Certificate in Mass Communication',
+    'Certificate in Fine Art and Design',
+    'Certificate in Agriculture',
+    'Certificate in Environmental Studies',
+    'Certificate in Hospitality and Tourism Management',
+    'Certificate in Aviation Ground Operations',
+    'Certificate in Sports Science',
+    'Artisan/Basic Skills Training in Community Health Assistance',
+    'Artisan/Basic Skills Training in Electrical Installation',
+    'Artisan/Basic Skills Training in Bookkeeping',
+    'Artisan/Basic Skills Training in Paralegal Studies',
+    'Artisan/Basic Skills Training in Community Development',
+    'Artisan/Basic Skills Training in Environmental Care',
+    'Artisan/Basic Skills Training in Airport Ground Handling',
+    'Artisan/Basic Skills Training in Sports Coaching',
+];
+
+const normalise = (text: string) =>
+    text.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+// Everyday words people type, mapped to words in the course names.
+const SYNONYMS: Record<string, string[]> = {
+    medicine: ['medicine', 'mbchb', 'doctor'],
+    doctor: ['medicine'],
+    nurse: ['nursing'],
+    ict: ['information', 'computer'],
+    it: ['information technology'],
+    computer: ['computer', 'information'],
+    law: ['laws', 'legal', 'paralegal'],
+    lawyer: ['laws'],
+    teacher: ['education'],
+    teaching: ['education'],
+    engineer: ['engineering'],
+    accounts: ['accounting', 'bookkeeping', 'finance'],
+    business: ['business', 'commerce', 'procurement'],
+    media: ['media', 'journalism', 'communication'],
+    art: ['art', 'design'],
+    farming: ['agriculture', 'horticulture'],
+    hotel: ['hospitality', 'tourism'],
+    pilot: ['aviation', 'air transport'],
+    sports: ['sports', 'physical education'],
+};
+
+export function searchCourses(query: string, level?: StudyLevel | 'all'): string[] {
+    const words = normalise(query).split(' ').filter(Boolean);
+
+    return COURSE_CATALOG.filter((course) => {
+        if (level && level !== 'all' && courseLevel(course) !== level) return false;
+        if (words.length === 0) return true;
+
+        const name = normalise(course);
+        const nameWords = name.split(' ');
+        // Single words match the start of a word ("comp" finds "Computer");
+        // phrases match anywhere.
+        const hit = (option: string) =>
+            option.includes(' ')
+                ? name.includes(option)
+                : nameWords.some((w) => w.startsWith(option));
+
+        return words.every((word) => [word, ...(SYNONYMS[word] ?? [])].some(hit));
+    });
+}
+
+export const courseLevel = (course: string): StudyLevel => getStudyLevel(course);
+
+export const courseField = (course: string) => getStudyField(course);
+
+export interface CourseQualification {
+    course: string;
+    level: StudyLevel;
+    meanGrade: KcseGrade | null;
+    minimumMeanGrade: KcseGrade;
+    meetsMinimum: boolean;
+    /** Degree courses only. */
+    cluster: ClusterResult | null;
+    qualifyingInstitutions: number;
+    totalInstitutions: number;
+    /** Eligibility remains unverified until official programme data is loaded. */
+    verdict: 'unverified';
+}
+
+export function checkCourseQualification(
+    course: string,
+    kcseGrades: unknown,
+    certificateMeanGrade?: unknown,
+): CourseQualification {
+    const meanGrade = effectiveMeanGrade(kcseGrades, certificateMeanGrade);
+    const minimumMeanGrade = minimumMeanGradeFor(course);
+    const meetsMinimum =
+        meanGrade !== null &&
+        kcseGradePoints(meanGrade) >= kcseGradePoints(minimumMeanGrade);
+
+    // Retain the personalised cluster calculation for degree courses.
+    // The field-based subject slots are estimates, not official KUCCPS
+    // programme requirements.
+    const cluster =
+        getStudyLevel(course) === 'degree'
+            ? computeClusterPoints(kcseGrades, course)
+            : null;
+
+    return {
+        course,
+        level: getStudyLevel(course),
+        meanGrade,
+        minimumMeanGrade,
+        meetsMinimum,
+        cluster,
+        qualifyingInstitutions: 0,
+        totalInstitutions: 0,
+        verdict: 'unverified',
+    };
+}
+
+
+===== .\mobile-app\src\constants\kenyanInstitutions.ts =====
+/**
+ * SAMPLE (dummy) data: Kenyan institutions offering the courses the app
+ * recommends. Programme lists, entry grades, durations and intakes are
+ * illustrative only and must be checked with KUCCPS / the institution
+ * before use in production. Replace with a backend endpoint later.
+ */
+
+export type StudyLevel = 'degree' | 'diploma' | 'certificate' | 'artisan';
+
+export type StudyField =
+    | 'computing'
+    | 'business'
+    | 'engineering'
+    | 'health'
+    | 'agriculture'
+    | 'education'
+    | 'hospitality'
+    | 'aviation'
+    | 'media'
+    | 'arts'
+    | 'law'
+    | 'social'
+    | 'sports';
+
+export type InstitutionType =
+    | 'Public University'
+    | 'Private University'
+    | 'National Polytechnic'
+    | 'TVET Institute'
+    | 'Medical Training College'
+    | 'Specialised College'
+    | 'Teachers Training College';
+
+export interface Institution {
+    id: string;
+    name: string;
+    type: InstitutionType;
+    county: string;
+    offers: Partial<Record<StudyLevel, StudyField[]>>;
+}
+
+const ALL_TVET: StudyField[] = [
+    'computing', 'business', 'engineering', 'hospitality', 'agriculture', 'social',
+];
+
+export const INSTITUTIONS: Institution[] = [
+    /* ---------------- Public universities ---------------- */
+    {
+        id: 'uon', name: 'University of Nairobi', type: 'Public University', county: 'Nairobi',
+        offers: { degree: ['computing', 'business', 'engineering', 'health', 'agriculture', 'education', 'media', 'arts', 'law', 'social', 'aviation'] },
+    },
+    {
+        id: 'ku', name: 'Kenyatta University', type: 'Public University', county: 'Kiambu',
+        offers: {
+            degree: ['computing', 'business', 'engineering', 'health', 'agriculture', 'education', 'hospitality', 'media', 'arts', 'law', 'social', 'sports', 'aviation'],
+            diploma: ['education', 'hospitality'],
+        },
+    },
+    {
+        id: 'jkuat', name: 'Jomo Kenyatta University of Agriculture and Technology (JKUAT)', type: 'Public University', county: 'Kiambu',
+        offers: {
+            degree: ['computing', 'business', 'engineering', 'health', 'agriculture', 'hospitality', 'arts'],
+            diploma: ['computing', 'business', 'engineering'],
+        },
+    },
+    {
+        id: 'moi', name: 'Moi University', type: 'Public University', county: 'Uasin Gishu',
+        offers: { degree: ['computing', 'business', 'engineering', 'health', 'agriculture', 'education', 'hospitality', 'media', 'law', 'social', 'sports'] },
+    },
+    {
+        id: 'egerton', name: 'Egerton University', type: 'Public University', county: 'Nakuru',
+        offers: {
+            degree: ['agriculture', 'computing', 'business', 'education', 'health', 'engineering', 'law', 'social', 'hospitality'],
+            diploma: ['agriculture'],
+        },
+    },
+    {
+        id: 'maseno', name: 'Maseno University', type: 'Public University', county: 'Kisumu',
+        offers: { degree: ['computing', 'business', 'education', 'health', 'social', 'media', 'agriculture', 'sports'] },
+    },
+    {
+        id: 'tuk', name: 'Technical University of Kenya', type: 'Public University', county: 'Nairobi',
+        offers: {
+            degree: ['computing', 'engineering', 'business', 'media', 'arts', 'hospitality'],
+            diploma: ['computing', 'engineering', 'business', 'media', 'arts'],
+            certificate: ['computing', 'engineering'],
+        },
+    },
+    {
+        id: 'mmu', name: 'Multimedia University of Kenya', type: 'Public University', county: 'Nairobi',
+        offers: {
+            degree: ['computing', 'media', 'engineering', 'business'],
+            diploma: ['computing', 'media'],
+        },
+    },
+    {
+        id: 'dekut', name: 'Dedan Kimathi University of Technology', type: 'Public University', county: 'Nyeri',
+        offers: { degree: ['engineering', 'computing', 'business', 'hospitality'] },
+    },
+    {
+        id: 'mmust', name: 'Masinde Muliro University of Science and Technology', type: 'Public University', county: 'Kakamega',
+        offers: { degree: ['computing', 'engineering', 'health', 'education', 'agriculture', 'social', 'sports'] },
+    },
+    {
+        id: 'tum', name: 'Technical University of Mombasa', type: 'Public University', county: 'Mombasa',
+        offers: {
+            degree: ['engineering', 'computing', 'business', 'hospitality'],
+            diploma: ['engineering', 'computing', 'business', 'hospitality'],
+        },
+    },
+    {
+        id: 'uoe', name: 'University of Eldoret', type: 'Public University', county: 'Uasin Gishu',
+        offers: { degree: ['agriculture', 'education', 'computing', 'business'] },
+    },
+
+    /* ---------------- Private universities ---------------- */
+    {
+        id: 'strathmore', name: 'Strathmore University', type: 'Private University', county: 'Nairobi',
+        offers: {
+            degree: ['computing', 'business', 'law', 'hospitality'],
+            diploma: ['computing', 'business'],
+        },
+    },
+    {
+        id: 'kca', name: 'KCA University', type: 'Private University', county: 'Nairobi',
+        offers: {
+            degree: ['computing', 'business'],
+            diploma: ['computing', 'business'],
+            certificate: ['computing', 'business'],
+        },
+    },
+    {
+        id: 'mku', name: 'Mount Kenya University', type: 'Private University', county: 'Kiambu',
+        offers: {
+            degree: ['computing', 'business', 'health', 'education', 'hospitality', 'media', 'law', 'social'],
+            diploma: ['health', 'business', 'computing', 'education', 'hospitality'],
+            certificate: ['business', 'computing'],
+        },
+    },
+    {
+        id: 'daystar', name: 'Daystar University', type: 'Private University', county: 'Machakos',
+        offers: { degree: ['media', 'business', 'social', 'education', 'computing'] },
+    },
+    {
+        id: 'kemu', name: 'Kenya Methodist University', type: 'Private University', county: 'Meru',
+        offers: {
+            degree: ['health', 'business', 'computing', 'education'],
+            diploma: ['health', 'business'],
+        },
+    },
+    {
+        id: 'zetech', name: 'Zetech University', type: 'Private University', county: 'Kiambu',
+        offers: {
+            degree: ['computing', 'business', 'media'],
+            diploma: ['computing', 'business', 'media', 'hospitality'],
+            certificate: ['computing', 'business', 'media'],
+        },
+    },
+
+    /* ---------------- National polytechnics & TVETs ---------------- */
+    { id: 'kabete-np', name: 'Kabete National Polytechnic', type: 'National Polytechnic', county: 'Nairobi', offers: { diploma: [...ALL_TVET, 'arts'], certificate: [...ALL_TVET, 'arts'], artisan: ['engineering', 'hospitality', 'arts'] } },
+    { id: 'coast-np', name: 'Kenya Coast National Polytechnic', type: 'National Polytechnic', county: 'Mombasa', offers: { diploma: [...ALL_TVET, 'aviation'], certificate: [...ALL_TVET, 'aviation'], artisan: ['engineering', 'hospitality', 'aviation'] } },
+    { id: 'eldoret-np', name: 'Eldoret National Polytechnic', type: 'National Polytechnic', county: 'Uasin Gishu', offers: { diploma: [...ALL_TVET, 'health', 'sports'], certificate: [...ALL_TVET, 'sports'], artisan: ['engineering', 'agriculture', 'sports'] } },
+    { id: 'kisumu-np', name: 'Kisumu National Polytechnic', type: 'National Polytechnic', county: 'Kisumu', offers: { diploma: [...ALL_TVET, 'arts', 'media'], certificate: [...ALL_TVET, 'arts', 'media'], artisan: ['engineering', 'hospitality'] } },
+    { id: 'meru-np', name: 'Meru National Polytechnic', type: 'National Polytechnic', county: 'Meru', offers: { diploma: [...ALL_TVET, 'education'], certificate: ALL_TVET, artisan: ['engineering', 'agriculture', 'business'] } },
+    { id: 'nyeri-np', name: 'Nyeri National Polytechnic', type: 'National Polytechnic', county: 'Nyeri', offers: { diploma: [...ALL_TVET, 'law'], certificate: [...ALL_TVET, 'law'], artisan: ['engineering', 'law', 'social'] } },
+    { id: 'kitale-np', name: 'Kitale National Polytechnic', type: 'National Polytechnic', county: 'Trans Nzoia', offers: { diploma: ALL_TVET, certificate: ALL_TVET, artisan: ['engineering', 'agriculture'] } },
+    { id: 'sigalagala-np', name: 'Sigalagala National Polytechnic', type: 'National Polytechnic', county: 'Kakamega', offers: { diploma: [...ALL_TVET, 'sports'], certificate: [...ALL_TVET, 'sports'], artisan: ['engineering', 'sports', 'business'] } },
+    { id: 'thika-tti', name: 'Thika Technical Training Institute', type: 'TVET Institute', county: 'Kiambu', offers: { diploma: ALL_TVET, certificate: ALL_TVET, artisan: ['engineering', 'business', 'social'] } },
+    { id: 'nairobi-tti', name: 'Nairobi Technical Training Institute', type: 'TVET Institute', county: 'Nairobi', offers: { diploma: ['computing', 'business', 'engineering', 'arts', 'law'], certificate: ['computing', 'business', 'engineering', 'arts', 'law'], artisan: ['engineering', 'business', 'law'] } },
+    { id: 'rvist', name: 'Rift Valley Institute of Science and Technology', type: 'TVET Institute', county: 'Nakuru', offers: { diploma: [...ALL_TVET, 'health'], certificate: ALL_TVET, artisan: ['engineering', 'agriculture', 'health'] } },
+
+    /* ---------------- Specialised colleges ---------------- */
+    { id: 'kmtc', name: 'Kenya Medical Training College (KMTC)', type: 'Medical Training College', county: 'Countrywide campuses', offers: { diploma: ['health'], certificate: ['health'], artisan: ['health'] } },
+    { id: 'utalii', name: 'Kenya Utalii College', type: 'Specialised College', county: 'Nairobi', offers: { diploma: ['hospitality'], certificate: ['hospitality'], artisan: ['hospitality'] } },
+    { id: 'kimc', name: 'Kenya Institute of Mass Communication (KIMC)', type: 'Specialised College', county: 'Nairobi', offers: { diploma: ['media'], certificate: ['media'] } },
+    { id: 'easa', name: 'East African School of Aviation', type: 'Specialised College', county: 'Nairobi', offers: { degree: ['aviation'], diploma: ['aviation'], certificate: ['aviation'], artisan: ['aviation'] } },
+    { id: 'kac', name: 'Kenya Aeronautical College', type: 'Specialised College', county: 'Nairobi', offers: { diploma: ['aviation'], certificate: ['aviation'], artisan: ['aviation'] } },
+    { id: 'ksl', name: 'Kenya School of Law', type: 'Specialised College', county: 'Nairobi', offers: { diploma: ['law'], certificate: ['law'], artisan: ['law'] } },
+    { id: 'kiswcd', name: 'Kenya Institute of Social Work and Community Development', type: 'Specialised College', county: 'Nairobi', offers: { diploma: ['social'], certificate: ['social'], artisan: ['social'] } },
+    { id: 'bukura', name: 'Bukura Agricultural College', type: 'Specialised College', county: 'Kakamega', offers: { diploma: ['agriculture'], certificate: ['agriculture'], artisan: ['agriculture'] } },
+    { id: 'ahiti', name: 'Animal Health and Industry Training Institute, Kabete', type: 'Specialised College', county: 'Kiambu', offers: { diploma: ['agriculture'], certificate: ['agriculture'] } },
+    { id: 'kfc', name: 'Kenya Forestry College, Londiani', type: 'Specialised College', county: 'Kericho', offers: { diploma: ['agriculture'], certificate: ['agriculture'], artisan: ['agriculture'] } },
+    { id: 'kim', name: 'Kenya Institute of Management', type: 'Specialised College', county: 'Countrywide branches', offers: { diploma: ['business'], certificate: ['business'], artisan: ['business'] } },
+    { id: 'bifa', name: 'Buruburu Institute of Fine Arts', type: 'Specialised College', county: 'Nairobi', offers: { diploma: ['arts', 'media'], certificate: ['arts', 'media'] } },
+    { id: 'kas', name: 'Kenya Academy of Sports', type: 'Specialised College', county: 'Nairobi', offers: { diploma: ['sports'], certificate: ['sports'], artisan: ['sports'] } },
+    { id: 'machakos-ttc', name: 'Machakos Teachers Training College', type: 'Teachers Training College', county: 'Machakos', offers: { diploma: ['education'], certificate: ['education'] } },
+    { id: 'kericho-ttc', name: 'Kericho Teachers Training College', type: 'Teachers Training College', county: 'Kericho', offers: { diploma: ['education'], certificate: ['education'] } },
+];
+
+/* ------------------------------------------------------------------ */
+/* Course → level & field                                              */
+/* ------------------------------------------------------------------ */
+
+// Order matters: the first matching field wins.
+const FIELD_KEYWORDS: [StudyField, string[]][] = [
+    ['aviation', ['aviation', 'air transport', 'airport']],
+    ['health', ['nursing', 'medicine', 'clinical', 'pharma', 'health']],
+    ['education', ['education', 'early childhood']],
+    ['sports', ['sport', 'physical education']],
+    ['law', ['law', 'legal', 'paralegal']],
+    ['media', ['journalism', 'mass communication', 'media', 'film', 'public relations']],
+    ['hospitality', ['hospitality', 'tourism', 'travel', 'food', 'hairdressing', 'beauty']],
+    ['computing', ['computer', 'information technology', 'information communication', 'ict', 'software', 'data', 'programming', 'web', 'cyber', 'network', 'mobile application']],
+    ['engineering', ['engineering', 'electrical', 'mechanical', 'civil', 'mechatronic', 'automotive', 'motor vehicle', 'building', 'construction', 'plumbing', 'masonry', 'welding', 'carpentry', 'architecture', 'quantity surveying']],
+    ['agriculture', ['agri', 'horticulture', 'natural resource', 'environment', 'forestry']],
+    ['arts', ['fine art', 'design', 'fashion', 'graphic', 'garment']],
+    ['social', ['social work', 'community development', 'sociology', 'community']],
+    ['business', ['business', 'commerce', 'accounting', 'account', 'finance', 'banking', 'procurement', 'logistics', 'marketing', 'human resource', 'entrepreneur', 'bookkeeping', 'economics', 'actuarial', 'quickbooks', 'project management', 'customer service']],
+];
+
+export function getStudyField(course: string): StudyField | null {
+    const name = course.toLowerCase();
+    return FIELD_KEYWORDS.find(([, words]) =>
+        words.some((word) => name.includes(word)),
+    )?.[0] ?? null;
+}
+
+export function getStudyLevel(course: string): StudyLevel {
+    const name = course.trim().toLowerCase();
+
+    if (/^(bachelor|bsc|ba |bcom|llb|mbchb)/.test(name)) return 'degree';
+    if (name.includes('diploma')) return 'diploma';
+    if (name.includes('artisan') || name.includes('basic skills')) return 'artisan';
+    return 'certificate';
+}
+
+export const isKcseRetake = (course: string) =>
+    /kcse retake|repeat kcse/i.test(course);
+
+/* ------------------------------------------------------------------ */
+/* Sample admission details                                            */
+/* ------------------------------------------------------------------ */
+
+export const LEVEL_DETAILS: Record<
+    StudyLevel,
+    { label: string; minimum: string; duration: string; placement: string }
+> = {
+    degree: {
+        label: "Bachelor's degree",
+        minimum: 'KCSE C+ (plus cluster subject grades)',
+        duration: '4–6 years',
+        placement: 'Apply through KUCCPS',
+    },
+    diploma: {
+        label: 'Diploma',
+        minimum: 'KCSE C- or a relevant certificate',
+        duration: '2–3 years',
+        placement: 'KUCCPS or direct to the institution',
+    },
+    certificate: {
+        label: 'Certificate',
+        minimum: 'KCSE D (plain) or an artisan certificate',
+        duration: '1–2 years',
+        placement: 'KUCCPS or direct to the institution',
+    },
+    artisan: {
+        label: 'Artisan / basic skills',
+        minimum: 'KCSE D- and below, or KJSEA / KCPE',
+        duration: '6–12 months',
+        placement: 'Apply directly to the institution',
+    },
+};
+
+const TYPE_ORDER: InstitutionType[] = [
+    'Public University',
+    'Private University',
+    'National Polytechnic',
+    'Medical Training College',
+    'Teachers Training College',
+    'Specialised College',
+    'TVET Institute',
+];
+
+export interface InstitutionMatch {
+    level: StudyLevel;
+    field: StudyField | null;
+    institutions: Institution[];
+}
+
+export function getInstitutionsForCourse(course: string): InstitutionMatch {
+    const level = getStudyLevel(course);
+    const field = getStudyField(course);
+
+    if (!field || isKcseRetake(course)) {
+        return { level, field, institutions: [] };
+    }
+
+    const institutions = INSTITUTIONS
+        .filter((institution) =>
+            institution.offers[level]?.includes(field),
+        )
+        .sort(
+            (a, b) =>
+                TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) ||
+                a.name.localeCompare(b.name),
+        );
+
+    return { level, field, institutions };
+}
+
+
+===== .\mobile-app\src\constants\kuccps.ts =====
+/**
+ * KCSE grade and estimated cluster calculations.
+ *
+ * IMPORTANT:
+ * The subject groupings below are simplified estimates only.
+ * They are not official KUCCPS programme-specific cluster requirements.
+ * No institution cut-offs are fabricated or used to claim eligibility.
+ */
+
+import {
+    cleanKcseGrades,
+    kcseGradePoints,
+    kcseSubjectName,
+    summarizeKcse,
+    type KcseGrade,
+} from './kenyanGrading';
+
+import {
+    getStudyField,
+    getStudyLevel,
+    type Institution,
+    type StudyLevel,
+} from './kenyanInstitutions';
+
+const ANY = 'any';
+const HUMANITIES = ['history', 'geography', 'cre', 'ire', 'hre'];
+const SCIENCES = ['biology', 'chemistry', 'physics'];
+const LANGUAGE = ['english', 'kiswahili'];
+
+type Slot = string[] | typeof ANY;
+
+const FIELD_CLUSTERS: Record<string, Slot[]> = {
+    computing: [['mathematics'], ['physics'], ANY, ANY],
+    engineering: [['mathematics'], ['physics'], ['chemistry'], ANY],
+    health: [['biology'], ['chemistry'], ['mathematics', 'physics'], LANGUAGE],
+    agriculture: [['biology'], ['chemistry'], ['mathematics', 'physics', 'geography'], ANY],
+    business: [['mathematics'], LANGUAGE, ANY, ANY],
+    aviation: [['mathematics'], ['physics'], LANGUAGE, ANY],
+    law: [LANGUAGE, HUMANITIES, ANY, ANY],
+    education: [LANGUAGE, ANY, ANY, ANY],
+    media: [LANGUAGE, ANY, ANY, ANY],
+    arts: [LANGUAGE, ANY, ANY, ANY],
+    social: [LANGUAGE, HUMANITIES, ANY, ANY],
+    hospitality: [LANGUAGE, ANY, ANY, ANY],
+    sports: [['biology'], LANGUAGE, ANY, ANY],
+};
+
+const COURSE_CLUSTERS: Record<string, Slot[]> = {
+    'BSc Actuarial Science': [['mathematics'], SCIENCES, ANY, ANY],
+    'Bachelor of Education (Science)': [['mathematics'], SCIENCES, SCIENCES, ANY],
+};
+
+const MIN_MEAN_FOR_LEVEL: Record<StudyLevel, KcseGrade> = {
+    degree: 'C+',
+    diploma: 'C-',
+    certificate: 'D',
+    artisan: 'E',
+};
+
+export interface ClusterResult {
+    eligible: boolean;
+    points: number;
+    subjects: string[];
+    missing: string | null;
+}
+
+export function getClusterSlots(course: string): Slot[] {
+    return (
+        COURSE_CLUSTERS[course] ??
+        FIELD_CLUSTERS[getStudyField(course) ?? ''] ??
+        [LANGUAGE, ANY, ANY, ANY]
+    );
+}
+
+/**
+ * Calculates an indicative cluster score using simplified field groupings.
+ * This must not be represented as an official KUCCPS cluster score.
+ */
+export function computeClusterPoints(
+    rawGrades: unknown,
+    course: string,
+): ClusterResult {
+    const grades = cleanKcseGrades(rawGrades);
+    const summary = summarizeKcse(grades);
+    const used: string[] = [];
+    const slots = getClusterSlots(course);
+
+    const ordered = [...slots].sort(
+        (a, b) => (a === ANY ? 1 : 0) - (b === ANY ? 1 : 0),
+    );
+
+    for (const slot of ordered) {
+        const candidates = Object.keys(grades)
+            .filter((id) => !used.includes(id))
+            .filter((id) => slot === ANY || slot.includes(id))
+            .sort(
+                (a, b) =>
+                    kcseGradePoints(grades[b]) - kcseGradePoints(grades[a]),
+            );
+
+        if (!candidates.length) {
+            const needed =
+                slot === ANY
+                    ? 'another subject'
+                    : slot.map(kcseSubjectName).join(' or ');
+            return {
+                eligible: false,
+                points: 0,
+                subjects: used,
+                missing: needed,
+            };
+        }
+
+        used.push(candidates[0]);
+    }
+
+    if (!summary.valid) {
+        return {
+            eligible: false,
+            points: 0,
+            subjects: used,
+            missing: null,
+        };
+    }
+
+    const r = used.reduce(
+        (sum, id) => sum + kcseGradePoints(grades[id]),
+        0,
+    );
+    const t = summary.totalPoints;
+    const points = Math.sqrt((r / 48) * (t / 84)) * 48;
+
+    return {
+        eligible: true,
+        points: Math.round(points * 1000) / 1000,
+        subjects: used,
+        missing: null,
+    };
+}
+
+export interface PlacementCheck {
+    qualifies: boolean;
+    cutoff: number | null;
+    margin: number | null;
+    requirement: string;
+}
+
+/**
+ * Eligibility remains unverified until official requirements for this
+ * exact course and institution have been loaded.
+ */
+export function checkPlacement(
+    institution: Institution,
+    course: string,
+    meanGrade: KcseGrade | null,
+    cluster: ClusterResult | null,
+): PlacementCheck {
+    void institution;
+    void course;
+    void meanGrade;
+    void cluster;
+
+    return {
+        qualifies: false,
+        cutoff: null,
+        margin: null,
+        requirement:
+            'Official programme-specific admission requirements have not been verified.',
+    };
+}
+
+export const minimumMeanGradeFor = (course: string): KcseGrade =>
+    MIN_MEAN_FOR_LEVEL[getStudyLevel(course)];

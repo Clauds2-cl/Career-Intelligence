@@ -1,4 +1,4 @@
-
+﻿
 """
 Django settings for config project.
 
@@ -54,6 +54,7 @@ INSTALLED_APPS = [
 
     # Project applications
     'recommendations',
+    'admissions.apps.AdmissionsConfig',
     'cv_analysis.apps.CvAnalysisConfig',
     'accounts',
 ]

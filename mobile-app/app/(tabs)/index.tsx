@@ -1,4 +1,4 @@
-﻿
+
 import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -13,26 +13,8 @@ import { AppBackground } from '../../src/ui/kit';
 import { router } from 'expo-router';
 
 import InstitutionList from '../../src/components/InstitutionList';
-import CourseSearch from '../../src/components/CourseSearch';
-import { checkCourseQualification } from '../../src/constants/courseSearch';
-import { PhotoBanner, PhotoCard } from '../../src/ui/photo';
-import { PhotoName } from '../../src/ui/photos';
+import { PhotoBanner } from '../../src/ui/photo';
 
-const POPULAR_COURSES: {
-  course: string;
-  search: string;
-  subtitle: string;
-  photo: PhotoName;
-  badge: string;
-  tone: 'primary' | 'gold' | 'red' | 'good';
-}[] = [
-  { course: 'BSc Nursing', search: 'nursing', subtitle: 'Health · Degree', photo: 'healthcare', badge: 'HIGH DEMAND', tone: 'red' },
-  { course: 'BSc Computer Science', search: 'computer science', subtitle: 'Technology · Degree', photo: 'technology', badge: 'POPULAR', tone: 'gold' },
-  { course: 'Bachelor of Commerce', search: 'commerce', subtitle: 'Business · Degree', photo: 'business', badge: 'TOP PICK', tone: 'primary' },
-  { course: 'Bachelor of Civil Engineering', search: 'civil engineering', subtitle: 'Engineering · Degree', photo: 'engineering', badge: 'IN DEMAND', tone: 'good' },
-  { course: 'BSc Agriculture', search: 'agriculture', subtitle: 'Agriculture · Degree', photo: 'agriculture', badge: 'GROWING', tone: 'good' },
-  { course: 'Bachelor of Education (Science)', search: 'education science', subtitle: 'Education · Degree', photo: 'education', badge: 'POPULAR', tone: 'gold' },
-];
 import { useOnboarding } from '../../src/context/OnboardingContext';
 import PersonalityReport from '../../src/components/PersonalityReport';
 
@@ -183,13 +165,6 @@ function ReadinessProgress({
 
 export default function HomeScreen() {
   const scrollRef = useRef<ScrollView>(null);
-  const [searchSeed, setSearchSeed] = useState('');
-  const [searchY, setSearchY] = useState(0);
-
-  const openCourse = (query: string) => {
-    setSearchSeed(query);
-    scrollRef.current?.scrollTo({ y: Math.max(searchY - 12, 0), animated: true });
-  };
 
   const {
     name,
@@ -453,46 +428,6 @@ export default function HomeScreen() {
     </View>
   );
 
-  // Popular courses: photo cards that open the course search.
-  const renderPopularCourses = () => {
-    const grades = journey === 'after-kcse' ? academic.kcseSubjectGrades : undefined;
-    const mean = journey === 'after-kcse' ? String(academic.kcseMeanGrade || '') : undefined;
-    return (
-      <View style={styles.popularBlock}>
-        <View style={styles.popularHeader}>
-          <Text style={styles.popularTitle}>Popular courses</Text>
-          <Text style={styles.popularHint}>Tap to check</Text>
-        </View>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.popularRow}
-          style={styles.popularScroller}
-        >
-          {POPULAR_COURSES.map((item) => {
-            let meta = 'See where to study';
-            if (journey === 'after-kcse') {
-              const result = checkCourseQualification(item.course, grades, mean);
-              meta = result.verdict === 'yes' ? '✓ You qualify' : result.verdict === 'close' ? 'Almost there' : 'Not yet';
-            }
-            return (
-              <PhotoCard
-                key={item.course}
-                photo={item.photo}
-                badge={item.badge}
-                badgeTone={item.tone}
-                title={item.course}
-                subtitle={item.subtitle}
-                meta={meta}
-                onPress={() => openCourse(item.search)}
-              />
-            );
-          })}
-        </ScrollView>
-      </View>
-    );
-  };
-
   // CBC journey.
   const renderCBC = () => (
     <>
@@ -559,18 +494,6 @@ export default function HomeScreen() {
           />
         </View>
       ) : null}
-
-      {renderPopularCourses()}
-
-      <View onLayout={(event) => setSearchY(event.nativeEvent.layout.y)}>
-        <CourseSearch
-          key={searchSeed}
-          initialQuery={searchSeed}
-          kcseGrades={journey === 'after-kcse' ? academic.kcseSubjectGrades : undefined}
-          certificateMeanGrade={journey === 'after-kcse' ? String(academic.kcseMeanGrade || '') : undefined}
-          isCbc={journey === 'after-cbc'}
-        />
-      </View>
 
       <DashboardCard
         title="Your next learning steps"
@@ -642,18 +565,6 @@ export default function HomeScreen() {
           />
         </View>
       ) : null}
-
-      {renderPopularCourses()}
-
-      <View onLayout={(event) => setSearchY(event.nativeEvent.layout.y)}>
-        <CourseSearch
-          key={searchSeed}
-          initialQuery={searchSeed}
-          kcseGrades={journey === 'after-kcse' ? academic.kcseSubjectGrades : undefined}
-          certificateMeanGrade={journey === 'after-kcse' ? String(academic.kcseMeanGrade || '') : undefined}
-          isCbc={journey === 'after-cbc'}
-        />
-      </View>
 
       <DashboardCard
         title="Explore career possibilities"
@@ -986,12 +897,6 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   heroBanner: { marginBottom: 22 },
-  popularBlock: { marginBottom: 6 },
-  popularHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 10 },
-  popularTitle: { fontSize: 17, color: '#1E1B2E', fontFamily: 'Poppins_600SemiBold' },
-  popularHint: { fontSize: 11.5, color: '#5B47E0', fontFamily: 'Poppins_500Medium' },
-  popularScroller: { marginHorizontal: -20 },
-  popularRow: { paddingHorizontal: 20, gap: 12, paddingBottom: 10, paddingTop: 2 },
   journeyPill: {
     alignSelf: 'flex-end',
     backgroundColor: '#FFFFFF',

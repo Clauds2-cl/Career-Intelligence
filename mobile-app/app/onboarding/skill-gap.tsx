@@ -1,5 +1,5 @@
 ﻿
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
     ActivityIndicator,
     Modal,
@@ -121,7 +121,14 @@ export default function SkillGapScreen() {
         setSkillGapAssessment,
     } = useOnboarding();
 
-    const [career, setCareer] = useState(recommendedCareer || '');
+    const [career, setCareer] = useState(() => {
+        const match = dataset.find(
+            item =>
+                item.Desired_Career.toLowerCase() ===
+                (recommendedCareer || '').toLowerCase()
+        );
+        return match?.Desired_Career || '';
+    });
     const [picker, setPicker] = useState<PickerType>(null);
     const [search, setSearch] = useState('');
     const [loading, setLoading] = useState(false);
@@ -152,17 +159,6 @@ export default function SkillGapScreen() {
         () => unique(dataset.map(item => item.Desired_Career)),
         []
     );
-
-    useEffect(() => {
-        if (
-            recommendedCareer &&
-            careers.some(
-                item => item.toLowerCase() === recommendedCareer.toLowerCase()
-            )
-        ) {
-            setCareer(recommendedCareer);
-        }
-    }, [recommendedCareer, careers]);
 
     const pickerOptions = useMemo(() => {
         const query = search.trim().toLowerCase();
@@ -825,7 +821,7 @@ export default function SkillGapScreen() {
                                                                             </Text>
 
                                                                             <Text style={styles.evidenceExcerpt}>
-                                                                                "{evidence.excerpt}"
+                                                                                &quot;{evidence.excerpt}&quot;
                                                                             </Text>
                                                                         </View>
                                                                     )

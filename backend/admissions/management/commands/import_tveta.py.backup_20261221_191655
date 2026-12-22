@@ -1,0 +1,127 @@
+import re
+import time
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from urllib.error import URLError, HTTPError
+from urllib.request import Request, urlopen
+from urllib.parse import urljoin, urlparse, parse_qs
+from django.core.management.base import BaseCommand, CommandError
+from django.utils import timezone as django_timezone
+from admissions.models import TVETProgramme
+
+BASE = "https://tveta.go.ke/tvet-courses/"
+
+class TableParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.rows = []
+        self.row = None
+        self.cell = None
+        self.link = None
+        self.links = []
+        self.in_table = False
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "table": self.in_table = True
+        if not self.in_table: return
+        if tag == "tr":
+            self.row = []
+        elif tag in ("td", "th"):
+            self.cell = {"text": "", "href": ""}
+        elif tag == "a" and self.cell is not None:
+            self.link = attrs.get("href", "")
+    def handle_data(self, data):
+        if self.cell is not None:
+            self.cell["text"] += data
+    def handle_endtag(self, tag):
+        if not self.in_table: return
+        if tag == "a":
+            self.link = None
+        elif tag in ("td", "th") and self.cell is not None:
+            self.cell["href"] = self.link or ""
+            self.row.append(self.cell)
+            self.cell = None
+        elif tag == "tr" and self.row is not None:
+            self.rows.append(self.row)
+            self.row = None
+        elif tag == "table":
+            self.in_table = False
+
+def fetch(url):
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; CareerIntelligenceResearch/1.0)"})
+    with urlopen(req, timeout=35) as response:
+        return response.read().decode("utf-8", errors="replace")
+
+def clean(cell):
+    return re.sub(r"\s+", " ", cell.get("text", "")).strip()
+
+class Command(BaseCommand):
+    help = "Import the live official TVETA approved TVET programme directory."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--max-pages", type=int, default=120)
+        parser.add_argument("--delay", type=float, default=0.15)
+
+    def handle(self, *args, **opts):
+        imported = 0
+        pages_seen = set()
+        now = django_timezone.now()
+        for page in range(1, opts["max_pages"] + 1):
+            url = BASE if page == 1 else f"{BASE}?page={page}"
+            try:
+                html = fetch(url)
+            except (URLError, HTTPError, TimeoutError) as exc:
+                raise CommandError(f"Could not fetch TVETA page {page}: {exc}")
+            parser = TableParser()
+            parser.feed(html)
+            candidates = []
+            for row in parser.rows:
+                cells = [clean(c) for c in row]
+                if len(cells) < 5:
+                    continue
+                # Directory table has serial, course, code, level, examining body, institution count.
+                if not cells[0].isdigit():
+                    continue
+                if len(cells) < 6:
+                    continue
+                name, code, level, body = cells[1], cells[2], cells[3], cells[4]
+                count_match = re.search(r"\d+", cells[5])
+                count = int(count_match.group()) if count_match else 0
+                if not name or not code:
+                    continue
+                candidates.append((name, code, level, body, count))
+            if not candidates:
+                if page == 1:
+                    raise CommandError("No programme rows found. TVETA may have changed its page structure; no data was imported.")
+                break
+            page_signature = tuple(x[1] for x in candidates)
+            if page_signature in pages_seen:
+                break
+            pages_seen.add(page_signature)
+            for name, code, level, body, count in candidates:
+                TVETProgramme.objects.update_or_create(
+                    course_code=code,
+                    defaults={
+                        "course_name": name,
+                        "qualification_level": level,
+                        "examining_body": body,
+                        "institution_count": count,
+                        "institutions": [],
+                        "source_url": url,
+                        "source_name": "TVETA",
+                        "verified_at": now,
+                        "admission_requirements": {},
+                        "requirements_status": "not_verified",
+                    },
+                )
+                imported += 1
+            self.stdout.write(f"Page {page}: {len(candidates)} programme rows processed.")
+            time.sleep(opts["delay"])
+        total = TVETProgramme.objects.count()
+        self.stdout.write(self.style.SUCCESS(
+            f"Import complete. {imported} rows processed; {total} unique programme codes stored."
+        ))
+        self.stdout.write(
+            "Institution names are not fabricated: this importer records the official directory's institution count. "
+            "Exact institution lists require the linked official institution detail records."
+        )

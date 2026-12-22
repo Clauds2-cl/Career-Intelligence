@@ -14,11 +14,10 @@ import { AppBackground } from '../../src/ui/kit';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useOnboarding } from '../../src/context/OnboardingContext';
-import { getStoredToken } from '../services/api';
+import { API_BASE_URL, getStoredToken } from '../services/api';
 
 const backgroundImage = require('../../assets/images/backgrounds/patterns3.jpeg');
 
-const API_BASE_URL = 'http://192.168.57.167:8001';
 
 const COLORS = {
     background: '#F5F3FA',
@@ -493,7 +492,7 @@ export default function ReadinessScreen() {
                         />
 
                         <Text style={styles.helperText}>
-                            If you do not have one, enter "None".
+                            If you do not have one, enter &quot;None&quot;
                         </Text>
                     </View>
 

@@ -1,0 +1,261 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+
+import {
+    effectiveMeanGrade,
+    kcseSubjectName,
+} from '../constants/kenyanGrading';
+import { computeClusterPoints } from '../constants/kuccps';
+import { AdmissionsProgramme, ProgrammeInstitution, getProgrammes } from '../../app/services/api';
+
+type Props = {
+    programme?: AdmissionsProgramme;
+    course?: string;
+    kcseGrades?: Record<string, string>;
+    certificateMeanGrade?: string;
+    isCbc?: boolean;
+};
+
+const C = {
+    card: '#FFFFFF',
+    border: '#ECE9F3',
+    raised: '#F7F6FB',
+    divider: '#ECE9F3',
+    text: '#1E1B2E',
+    muted: '#8A869A',
+    accent: '#5B47E0',
+    warn: '#B46514',
+};
+
+function displayValue(value: unknown): string {
+    if (value === null || value === undefined || value === '') return '';
+    return String(value);
+}
+
+function institutionName(item: ProgrammeInstitution): string {
+    return displayValue(item.institution_name ?? item.name) || 'Institution name unavailable';
+}
+
+export default function InstitutionList({
+    programme,
+    course,
+    kcseGrades,
+    certificateMeanGrade,
+    isCbc,
+}: Props) {
+    const [matchedProgrammes, setMatchedProgrammes] = useState<AdmissionsProgramme[]>([]);
+
+    useEffect(() => {
+        if (programme || !course?.trim()) return;
+
+        let active = true;
+        getProgrammes(course.trim(), 1, 100)
+            .then(response => {
+                if (!active) return;
+                const normalize = (value: string) =>
+                    value.toLowerCase().replace(/[^a-z0-9]/g, '');
+                const exactMatches = response.results.filter(
+                    item => normalize(item.course_name) === normalize(course),
+                );
+                setMatchedProgrammes(exactMatches);
+            })
+            .catch(() => {
+                if (active) setMatchedProgrammes([]);
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [programme, course]);
+
+    const meanGrade = kcseGrades
+        ? effectiveMeanGrade(kcseGrades, certificateMeanGrade)
+        : null;
+
+    const cluster = useMemo(
+        () => kcseGrades
+            ? computeClusterPoints(kcseGrades, programme?.course_name ?? '')
+            : null,
+        [kcseGrades, programme?.course_name],
+    );
+
+    const institutions = Array.isArray(programme?.institutions)
+        ? programme.institutions
+        : [];
+
+    if (!programme) {
+        return (
+            <>
+                {matchedProgrammes.map(item => (
+                    <InstitutionList
+                        key={item.course_code}
+                        programme={item}
+                        kcseGrades={kcseGrades}
+                        certificateMeanGrade={certificateMeanGrade}
+                        isCbc={isCbc}
+                    />
+                ))}
+            </>
+        );
+    }
+
+    return (
+        <View style={styles.wrapper}>
+            <View style={styles.header}>
+                <Ionicons name="business-outline" size={17} color={C.accent} />
+                <Text style={styles.headerText}>Institutions offering this programme</Text>
+                <View style={styles.countPill}>
+                    <Text style={styles.countText}>
+                        {programme.institution_count}
+                    </Text>
+                </View>
+            </View>
+
+            <Text style={styles.programmeCode}>
+                {programme.course_code} · {programme.qualification_level}
+            </Text>
+
+            {isCbc && (
+                <Text style={styles.noteText}>
+                    Your final Senior School results will be needed to assess
+                    admission eligibility.
+                </Text>
+            )}
+
+            {kcseGrades && (
+                <View style={styles.summary}>
+                    <Text style={styles.summaryLabel}>YOUR KCSE RESULTS</Text>
+                    <Text style={styles.summaryText}>
+                        Mean grade entered/calculated: {meanGrade ?? 'Not available'}
+                    </Text>
+
+                    {cluster && cluster.eligible && (
+                        <>
+                            <Text style={styles.summaryValue}>
+                                {cluster.points.toFixed(3)}
+                                <Text style={styles.summaryOutOf}> / 48</Text>
+                            </Text>
+                            <Text style={styles.summaryText}>
+                                Estimated subject grouping only; this is not an
+                                official admission or KUCCPS cluster decision.
+                            </Text>
+                            <Text style={styles.summaryText}>
+                                Subjects used: {cluster.subjects.map(kcseSubjectName).join(', ')}
+                            </Text>
+                        </>
+                    )}
+                </View>
+            )}
+
+            {institutions.length === 0 ? (
+                <View style={styles.noteBox}>
+                    <Ionicons name="alert-circle-outline" size={19} color={C.warn} />
+                    <Text style={styles.noteText}>
+                        The imported record lists {programme.institution_count}
+                        {' '}institution(s), but no institution details were returned
+                        by the API for this programme. Check the backend record.
+                    </Text>
+                </View>
+            ) : (
+                institutions.map((item, index) => (
+                    <View
+                        key={`${programme.course_code}-${displayValue(item.registration_number) || index}`}
+                        style={styles.item}
+                    >
+                        <View style={styles.itemIcon}>
+                            <Ionicons name="school-outline" size={18} color={C.accent} />
+                        </View>
+                        <View style={styles.itemBody}>
+                            <Text style={styles.itemName}>{institutionName(item)}</Text>
+
+                            {!!item.county && (
+                                <Text style={styles.itemMeta}>
+                                    County: {displayValue(item.county)}
+                                </Text>
+                            )}
+
+                            {!!item.registration_number && (
+                                <Text style={styles.itemMeta}>
+                                    Registration: {displayValue(item.registration_number)}
+                                </Text>
+                            )}
+
+                            {!!item.category && (
+                                <Text style={styles.itemMeta}>
+                                    Category: {displayValue(item.category)}
+                                </Text>
+                            )}
+
+                            {!!item.type && (
+                                <Text style={styles.itemMeta}>
+                                    Type: {displayValue(item.type)}
+                                </Text>
+                            )}
+
+                            {!!item.licence_expiry && (
+                                <Text style={styles.itemMeta}>
+                                    Licence expiry: {displayValue(item.licence_expiry)}
+                                </Text>
+                            )}
+                        </View>
+                    </View>
+                ))
+            )}
+
+            <View style={styles.noteBox}>
+                <Ionicons name="information-circle-outline" size={19} color={C.accent} />
+                <Text style={styles.noteText}>
+                    These institutions are listed against this exact programme in
+                    the source shown above. This listing does not establish whether
+                    you qualify for admission. Check the requirements status and
+                    confirm current entry requirements with the institution.
+                </Text>
+            </View>
+
+            <Text style={styles.source}>
+                Source: {programme.source_name || 'TVETA'} ·
+                {' '}Record checked: {programme.verified_at
+                    ? new Date(programme.verified_at).toLocaleDateString()
+                    : 'Date not supplied'}
+            </Text>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    wrapper: {
+        marginTop: 10,
+        backgroundColor: C.card,
+        borderRadius: 18,
+        borderWidth: 1,
+        borderColor: C.border,
+        padding: 13,
+    },
+    header: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 8 },
+    headerText: {
+        flex: 1,
+        color: C.text,
+        fontSize: 14,
+        fontFamily: 'Poppins_600SemiBold',
+    },
+    countPill: { backgroundColor: C.raised, borderRadius: 10, paddingHorizontal: 9, paddingVertical: 2 },
+    countText: { color: C.accent, fontSize: 12, fontFamily: 'Poppins_600SemiBold' },
+    programmeCode: { color: C.muted, fontSize: 10, marginBottom: 8, fontFamily: 'Poppins_500Medium' },
+    summary: { backgroundColor: C.raised, borderRadius: 14, padding: 12, marginBottom: 10 },
+    summaryLabel: { color: C.accent, fontSize: 10, letterSpacing: 1.2, fontFamily: 'Poppins_600SemiBold' },
+    summaryValue: { color: C.text, fontSize: 24, marginTop: 2, fontFamily: 'Poppins_600SemiBold' },
+    summaryOutOf: { color: C.muted, fontSize: 13, fontFamily: 'Poppins_400Regular' },
+    summaryText: { color: C.muted, fontSize: 11, lineHeight: 16, fontFamily: 'Poppins_400Regular' },
+    item: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.divider },
+    itemIcon: {
+        width: 34, height: 34, borderRadius: 10, backgroundColor: C.raised,
+        alignItems: 'center', justifyContent: 'center', marginRight: 10,
+    },
+    itemBody: { flex: 1 },
+    itemName: { color: C.text, fontSize: 12, lineHeight: 18, fontFamily: 'Poppins_600SemiBold' },
+    itemMeta: { color: C.muted, fontSize: 10, marginTop: 2, fontFamily: 'Poppins_400Regular' },
+    noteBox: { flexDirection: 'row', gap: 9, backgroundColor: C.raised, borderRadius: 13, padding: 11, marginTop: 9 },
+    noteText: { flex: 1, color: C.muted, fontSize: 11, lineHeight: 17, fontFamily: 'Poppins_400Regular' },
+    source: { color: C.muted, fontSize: 9, marginTop: 10, fontFamily: 'Poppins_400Regular' },
+});

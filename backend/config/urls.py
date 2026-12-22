@@ -1,8 +1,9 @@
-
+﻿
 from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
+    path('api/admissions/', include('admissions.urls')), 
     # Django Admin
     path("admin/", admin.site.urls),
 
@@ -15,3 +16,4 @@ urlpatterns = [
     # Authentication and Student Account APIs
     path("api/auth/", include("accounts.urls")),
 ]
+

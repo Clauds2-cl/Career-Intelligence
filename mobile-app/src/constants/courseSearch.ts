@@ -3,13 +3,11 @@
 
 import { effectiveMeanGrade, kcseGradePoints, KcseGrade } from './kenyanGrading';
 import {
-    getInstitutionsForCourse,
     getStudyField,
     getStudyLevel,
     StudyLevel,
 } from './kenyanInstitutions';
 import {
-    checkPlacement,
     ClusterResult,
     computeClusterPoints,
     minimumMeanGradeFor,
@@ -145,8 +143,8 @@ export interface CourseQualification {
     cluster: ClusterResult | null;
     qualifyingInstitutions: number;
     totalInstitutions: number;
-    /** 'yes' = at least one institution, 'close' = within 2 points, 'no'. */
-    verdict: 'yes' | 'close' | 'no';
+    /** Eligibility remains unverified until official programme data is loaded. */
+    verdict: 'unverified';
 }
 
 export function checkCourseQualification(
@@ -154,38 +152,29 @@ export function checkCourseQualification(
     kcseGrades: unknown,
     certificateMeanGrade?: unknown,
 ): CourseQualification {
-    const match = getInstitutionsForCourse(course);
     const meanGrade = effectiveMeanGrade(kcseGrades, certificateMeanGrade);
     const minimumMeanGrade = minimumMeanGradeFor(course);
     const meetsMinimum =
         meanGrade !== null &&
         kcseGradePoints(meanGrade) >= kcseGradePoints(minimumMeanGrade);
 
+    // Retain the personalised cluster calculation for degree courses.
+    // The field-based subject slots are estimates, not official KUCCPS
+    // programme requirements.
     const cluster =
-        match.level === 'degree' ? computeClusterPoints(kcseGrades, course) : null;
-
-    const checks = match.institutions.map((institution) =>
-        checkPlacement(institution, course, meanGrade, cluster),
-    );
-    const qualifyingInstitutions = checks.filter((check) => check.qualifies).length;
-    const bestMargin = Math.max(-Infinity, ...checks.map((check) => check.margin ?? -Infinity));
-
-    const verdict: CourseQualification['verdict'] =
-        qualifyingInstitutions > 0
-            ? 'yes'
-            : meetsMinimum && bestMargin > -2
-              ? 'close'
-              : 'no';
+        getStudyLevel(course) === 'degree'
+            ? computeClusterPoints(kcseGrades, course)
+            : null;
 
     return {
         course,
-        level: match.level,
+        level: getStudyLevel(course),
         meanGrade,
         minimumMeanGrade,
         meetsMinimum,
         cluster,
-        qualifyingInstitutions,
-        totalInstitutions: match.institutions.length,
-        verdict,
+        qualifyingInstitutions: 0,
+        totalInstitutions: 0,
+        verdict: 'unverified',
     };
 }

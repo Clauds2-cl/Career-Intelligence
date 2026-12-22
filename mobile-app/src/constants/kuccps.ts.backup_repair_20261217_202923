@@ -1,0 +1,89 @@
+/**
+ * KUCCPS-style placement check for KCSE learners.
+ *
+ * Cluster points use the KUCCPS weighted formula:
+ *     C = sqrt( (r / 48) * (t / 84) ) * 48
+ * r = points of the 4 cluster subjects for the programme (max 48)
+ * t = aggregate points of the 7 subjects used for the mean grade (max 84)
+ *
+ * Cluster subject rules are simplified per field. Cut-off points are
+ * SAMPLE values for illustration: KUCCPS publishes the real cut-offs
+ * every placement cycle, and they change year to year.
+ */
+
+import {
+    cleanKcseGrades,
+    kcseGradePoints,
+    kcseSubjectName,
+    summarizeKcse,
+    type KcseGrade,
+} from './kenyanGrading';
+import {
+    getStudyField,
+    getStudyLevel,
+    type Institution,
+    type StudyLevel,
+} from './kenyanInstitutions';
+
+const ANY = 'any';
+const HUMANITIES = ['history', 'geography', 'cre', 'ire', 'hre'];
+const SCIENCES = ['biology', 'chemistry', 'physics'];
+const LANGUAGE = ['english', 'kiswahili'];
+
+type Slot = string[] | typeof ANY;
+
+const FIELD_CLUSTERS: Record<string, Slot[]> = {
+    computing: [['mathematics'], ['physics'], ANY, ANY],
+    engineering: [['mathematics'], ['physics'], ['chemistry'], ANY],
+    health: [['biology'], ['chemistry'], ['mathematics', 'physics'], LANGUAGE],
+    agriculture: [['biology'], ['chemistry'], ['mathematics', 'physics', 'geography'], ANY],
+    business: [['mathematics'], LANGUAGE, ANY, ANY],
+    aviation: [['mathematics'], ['physics'], LANGUAGE, ANY],
+    law: [LANGUAGE, HUMANITIES, ANY, ANY],
+    education: [LANGUAGE, ANY, ANY, ANY],
+    media: [LANGUAGE, ANY, ANY, ANY],
+    arts: [LANGUAGE, ANY, ANY, ANY],
+    social: [LANGUAGE, HUMANITIES, ANY, ANY],
+    hospitality: [LANGUAGE, ANY, ANY, ANY],
+    sports: [['biology'], LANGUAGE, ANY, ANY],
+};
+
+const COURSE_CLUSTERS: Record<string, Slot[]> = {
+    'BSc Actuarial Science': [['mathematics'], SCIENCES, ANY, ANY],
+    'Bachelor of Education (Science)': [['mathematics'], SCIENCES, SCIENCES, ANY],
+};
+
+/**
+ * Admission eligibility cannot be confirmed from sample data.
+ * This project must load verified, programme-specific requirements
+ * before it can return a qualifying/not-qualifying decision.
+ */
+export interface PlacementCheck {
+    qualifies: boolean;
+    cutoff: number | null;
+    margin: number | null;
+    requirement: string;
+}
+
+export function checkPlacement(
+    institution: Institution,
+    course: string,
+    meanGrade: KcseGrade | null,
+    cluster: ClusterResult | null,
+): PlacementCheck {
+    // These values are deliberately not used to claim admission eligibility.
+    void institution;
+    void course;
+    void meanGrade;
+    void cluster;
+
+    return {
+        qualifies: false,
+        cutoff: null,
+        margin: null,
+        requirement: 'Official programme-specific admission requirements have not been verified.',
+    };
+}
+
+export const minimumMeanGradeFor = (course: string): KcseGrade =>
+    MIN_MEAN_FOR_LEVEL[getStudyLevel(course)];

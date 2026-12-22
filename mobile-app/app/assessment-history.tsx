@@ -1,4 +1,4 @@
-
+﻿
 import React, { useCallback, useEffect, useState } from 'react';
 import {
     View,
@@ -130,7 +130,7 @@ function ReadableData({
                             key={index}
                             style={styles.valueListItem}
                         >
-                            <Text style={styles.bullet}>•</Text>
+                            <Text style={styles.bullet}>â€¢</Text>
 
                             <View style={{ flex: 1 }}>
                                 {typeof item === 'object' && item !== null
@@ -344,7 +344,9 @@ export default function AssessmentHistoryScreen() {
             setHistory(
                 Array.isArray(response.results)
                     ? response.results
-                    : [],
+                    : Array.isArray((response as any).history)
+                        ? (response as any).history
+                        : [],
             );
         } catch (err) {
             setError(
@@ -359,7 +361,11 @@ export default function AssessmentHistoryScreen() {
     }, []);
 
     useEffect(() => {
-        void loadHistory();
+        const timer = setTimeout(() => {
+            void loadHistory();
+        }, 0);
+
+        return () => clearTimeout(timer);
     }, [loadHistory]);
 
     const toggleDetails = (id: number) => {
@@ -861,3 +867,5 @@ const styles = StyleSheet.create({
         opacity: 0.75,
     },
 });
+
+

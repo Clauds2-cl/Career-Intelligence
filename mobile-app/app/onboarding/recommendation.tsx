@@ -327,7 +327,11 @@ export default function RecommendationScreen() {
     ]);
 
     useEffect(() => {
-        generateRecommendation();
+        const timer = setTimeout(() => {
+            void generateRecommendation();
+        }, 0);
+
+        return () => clearTimeout(timer);
     }, [generateRecommendation]);
 
     const continueToNextStep = () => {

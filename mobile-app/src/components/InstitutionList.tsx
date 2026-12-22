@@ -1,27 +1,18 @@
-import React, { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
-import {
-    getInstitutionsForCourse,
-    isKcseRetake,
-    LEVEL_DETAILS,
-    type InstitutionType,
-} from '../constants/kenyanInstitutions';
-import {
-    checkPlacement,
-    computeClusterPoints,
-    minimumMeanGradeFor,
-    type PlacementCheck,
-} from '../constants/kuccps';
-import {
-    effectiveMeanGrade,
-    kcseSubjectName,
-} from '../constants/kenyanGrading';
+import { effectiveMeanGrade } from '../constants/kenyanGrading';
+import { AdmissionsProgramme, ProgrammeInstitution, getProgrammes } from '../../app/services/api';
 
-const INITIAL_COUNT = 5;
+type Props = {
+    programme?: AdmissionsProgramme;
+    course?: string;
+    kcseGrades?: Record<string, string>;
+    certificateMeanGrade?: string;
+    isCbc?: boolean;
+};
 
-// Dark theme, matching the recommendation and dashboard screens.
 const C = {
     card: '#FFFFFF',
     border: '#ECE9F3',
@@ -30,384 +21,381 @@ const C = {
     text: '#1E1B2E',
     muted: '#8A869A',
     accent: '#5B47E0',
-    good: '#14855F',
-    goodBg: '#E2F6EF',
     warn: '#B46514',
-    warnBg: '#FDEEDC',
 };
 
-const TYPE_ICON: Record<InstitutionType, keyof typeof Ionicons.glyphMap> = {
-    'Public University': 'library-outline',
-    'Private University': 'library-outline',
-    'National Polytechnic': 'construct-outline',
-    'TVET Institute': 'construct-outline',
-    'Medical Training College': 'medkit-outline',
-    'Specialised College': 'ribbon-outline',
-    'Teachers Training College': 'book-outline',
+function displayValue(value: unknown): string {
+    if (value === null || value === undefined || value === '') return '';
+    return String(value);
+}
+
+function institutionName(item: ProgrammeInstitution): string {
+    return displayValue(item.institution_name ?? item.name) || 'Institution name unavailable';
+}
+
+function normalizeSubject(value: string): string {
+    const key = value.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const aliases: Record<string, string> = {
+        eng: 'english', kis: 'kiswahili', bio: 'biology', biologicalsciences: 'biology',
+        chem: 'chemistry', phy: 'physics', physicalsciences: 'physics',
+        mata: 'mathematicsa', matha: 'mathematicsa', mathematicsa: 'mathematicsa',
+        matb: 'mathematicsb', mathb: 'mathematicsb', mathematicsb: 'mathematicsb',
+        mat: 'mathematics', maths: 'mathematics', mathematics: 'mathematics',
+        bst: 'businessstudies', bsc: 'biology', psc: 'physics',
+        gen: 'generalscience', cre: 'cre', ire: 'ire', hre: 'hre',
+        computerstudies: 'computerstudies', artsdesign: 'artanddesign',
+        artanddesign: 'artanddesign', technicaldrawing: 'technicaldrawing',
+        powermechanics: 'powermechanics', buildingconstruction: 'buildingconstruction',
+        homesci: 'homescience', homesience: 'homescience',
+        historyandgovernment: 'history', christianreligiouseducation: 'cre',
+        islamicreligiouseducation: 'ire', hindureligiouseducation: 'hre',
+        religiouseducation: 'religiouseducation', woodwork: 'woodwork',
+        metalwork: 'metalwork', electricity: 'electricity',
+        geography: 'geography', agriculture: 'agriculture',
+        commerce: 'commerce', economics: 'economics',
+        arabic: 'arabic', french: 'french', german: 'german', music: 'music',
+    };
+    return aliases[key] || key;
+}
+
+const GRADE_RANK: Record<string, number> = {
+    'A': 12, 'A-': 11, 'B+': 10, 'B': 9, 'B-': 8,
+    'C+': 7, 'C': 6, 'C-': 5, 'D+': 4, 'D': 3, 'D-': 2, 'E': 1,
 };
 
-type Props = {
-    course: string;
-    /** KCSE subject grades. When given, placement is checked KUCCPS-style. */
-    kcseGrades?: Record<string, string>;
-    /** Mean grade from the certificate, if the learner entered one. */
-    certificateMeanGrade?: string;
-    /** CBC learners have no KCSE yet. */
-    isCbc?: boolean;
-};
+function gradeRank(value: unknown): number {
+    const grade = String(value ?? '').trim().toUpperCase().replace(/\s/g, '');
+    return GRADE_RANK[grade] ?? 0;
+}
 
-/**
- * Kenyan institutions offering a recommended course, shown directly
- * below the recommended course.
- */
+function subjectGrade(
+    grades: Record<string, string>,
+    aliases: string[],
+): number {
+    const entries = Object.entries(grades).map(([key, value]) => ({
+        key: normalizeSubject(key),
+        grade: gradeRank(value),
+    }));
+    for (const alias of aliases) {
+        const wanted = normalizeSubject(alias);
+        const exact = entries.find(entry => entry.key === wanted);
+        if (exact) return exact.grade;
+
+        // Many KCSE forms store Mathematics as one subject, while KUCCPS
+        // distinguishes Mathematics A and Mathematics B.
+        if (wanted === 'mathematics_a') {
+            const generalMath = entries.find(entry => entry.key === 'mathematics');
+            if (generalMath) return generalMath.grade;
+        }
+    }
+    return 0;
+}
+
+function meetsAdmissionRequirements(
+    programme: AdmissionsProgramme,
+    grades?: Record<string, string>,
+    meanGrade?: string | null,
+): boolean {
+    const requirements = programme.admission_requirements as {
+        requirement_scope?: string;
+        minimum_mean_grade?: string;
+        subject_rules?: Array<{
+            any_of?: Array<string | { subject: string; minimum_grade: string }>;
+            minimum_grade?: string;
+            min_count?: number;
+        }>;
+    };
+
+    if (
+        programme.requirements_status !== 'verified' ||
+        requirements?.requirement_scope !== 'full' ||
+        !requirements.minimum_mean_grade ||
+        !grades ||
+        !meanGrade
+    ) return false;
+
+    if (gradeRank(meanGrade) < gradeRank(requirements.minimum_mean_grade)) return false;
+
+    return (requirements.subject_rules || []).every(rule => {
+        const options = rule.any_of || [];
+        const minCount = rule.min_count || 1;
+        const passedSubjects = new Set<string>();
+        options.forEach(option => {
+            const subject = typeof option === 'string' ? option : option.subject;
+            const minimum = typeof option === 'string'
+                ? rule.minimum_grade
+                : option.minimum_grade;
+            if (minimum && subjectGrade(grades, [subject]) >= gradeRank(minimum)) {
+                passedSubjects.add(normalizeSubject(subject));
+            }
+        });
+        return passedSubjects.size >= minCount;
+    });
+}
+
 export default function InstitutionList({
+    programme,
     course,
     kcseGrades,
     certificateMeanGrade,
     isCbc,
 }: Props) {
-    const [expanded, setExpanded] = useState(false);
+    const [matchedProgrammes, setMatchedProgrammes] = useState<AdmissionsProgramme[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [lookupError, setLookupError] = useState('');
 
-    const match = useMemo(() => getInstitutionsForCourse(course), [course]);
-    const details = LEVEL_DETAILS[match.level];
-    const isDegree = match.level === 'degree';
+    useEffect(() => {
+        if (programme || !course?.trim()) return;
+
+        let active = true;
+        const timer = setTimeout(() => {
+            if (!active) return;
+            setLoading(true);
+            setLookupError('');
+            setMatchedProgrammes([]);
+
+            const stripDegreePrefix = (value: string) =>
+                value.toLowerCase()
+                    .replace(/\bbachelor\s+of\s+science\b/g, '')
+                    .replace(/\bbachelor\s+of\b/g, '')
+                    .replace(/\bbsc\b/g, '')
+                    .replace(/\bba\b/g, '')
+                    .replace(/[()]/g, ' ')
+                    .replace(/\bin\b/g, ' ')
+                    .replace(/[^a-z0-9]+/g, ' ')
+                    .trim()
+                    .replace(/\s+/g, ' ');
+            const searchTerm = stripDegreePrefix(course);
+            getProgrammes(searchTerm || course.trim(), 1, 100)
+                .then(response => {
+                    if (!active) return;
+                    const normalize = (value: string) =>
+                        stripDegreePrefix(value).replace(/\s+/g, '');
+                    const query = normalize(course);
+                    const exactMatches = response.results.filter(item => {
+                        const name = normalize(item.course_name);
+                        if (query && name === query) return true;
+                        // Retain close programme-title matches without matching
+                        // unrelated courses such as Computer Technology.
+                        return query.length >= 6 && name.includes(query);
+                    });
+                    setMatchedProgrammes(exactMatches);
+                })
+                .catch(() => {
+                    if (active) setLookupError('Could not load programme information. Please try again.');
+                })
+                .finally(() => {
+                    if (active) setLoading(false);
+                });
+        }, 0);
+
+        return () => {
+            active = false;
+            clearTimeout(timer);
+        };
+    }, [programme, course]);
 
     const meanGrade = kcseGrades
         ? effectiveMeanGrade(kcseGrades, certificateMeanGrade)
         : null;
 
-    const cluster = useMemo(
-        () => (kcseGrades && isDegree ? computeClusterPoints(kcseGrades, course) : null),
-        [kcseGrades, isDegree, course],
+    const institutions = Array.isArray(programme?.institutions)
+        ? programme.institutions
+        : [];
+    const eligible = Boolean(
+        programme &&
+        !isCbc &&
+        kcseGrades &&
+        meetsAdmissionRequirements(programme, kcseGrades, meanGrade),
     );
+    const hasVerifiedRequirements = Boolean(
+        programme &&
+        programme.requirements_status === 'verified' &&
+        (programme.admission_requirements as { requirement_scope?: string })?.requirement_scope === 'full',
+    );
+    const eligibleInstitutions = eligible ? institutions : [];
 
-    const rows = useMemo(() => {
-        const list = match.institutions.map((institution) => ({
-            institution,
-            check: kcseGrades
-                ? checkPlacement(institution, course, meanGrade, cluster)
-                : null,
-        }));
-
-        if (kcseGrades) {
-            // Qualifying institutions first, then the closest misses.
-            list.sort(
-                (a, b) =>
-                    Number(b.check?.qualifies) - Number(a.check?.qualifies) ||
-                    (b.check?.margin ?? 0) - (a.check?.margin ?? 0),
-            );
-        }
-
-        return list;
-    }, [match, kcseGrades, course, meanGrade, cluster]);
-
-    if (isKcseRetake(course)) {
+    if (!programme) {
         return (
             <View style={styles.wrapper}>
-                <SectionHeader count={null} />
-                <View style={styles.noteBox}>
-                    <Ionicons name="refresh-circle-outline" size={20} color={C.accent} />
+                <Text style={styles.headerText}>
+                    Institutions for {course || 'this course'}
+                </Text>
+                {loading && <Text style={styles.noteText}>Loading matching institutions...</Text>}
+                {!!lookupError && <Text style={styles.noteText}>{lookupError}</Text>}
+                {!loading && !lookupError && matchedProgrammes.length === 0 && (
                     <Text style={styles.noteText}>
-                        Register as a KNEC private candidate at a registered
-                        examination centre near you (most public secondary
-                        schools). Many TVETs also accept KCSE D- and below for
-                        artisan courses while you prepare to re-sit.
+                        No verified admission options can currently be confirmed for this recommendation.
                     </Text>
-                </View>
+                )}
+                {matchedProgrammes.map(item => (
+                    <InstitutionList
+                        key={item.course_code}
+                        programme={item}
+                        kcseGrades={kcseGrades}
+                        certificateMeanGrade={certificateMeanGrade}
+                        isCbc={isCbc}
+                    />
+                ))}
             </View>
         );
     }
 
-    if (rows.length === 0) return null;
-
-    const qualifiedCount = rows.filter((row) => row.check?.qualifies).length;
-    const visible = expanded ? rows : rows.slice(0, INITIAL_COUNT);
-
     return (
         <View style={styles.wrapper}>
-            <SectionHeader count={rows.length} />
-
-            <View style={styles.factsRow}>
-                <Fact icon="ribbon-outline" label={details.label} />
-                <Fact icon="time-outline" label={details.duration} />
-                <Fact
-                    icon="checkmark-done-outline"
-                    label={`Minimum mean grade ${minimumMeanGradeFor(course)}`}
-                />
-            </View>
-
-            {kcseGrades && (
-                <View style={styles.summary}>
-                    {isDegree && cluster && (
-                        cluster.eligible ? (
-                            <>
-                                <Text style={styles.summaryLabel}>YOUR CLUSTER POINTS</Text>
-                                <Text style={styles.summaryValue}>
-                                    {cluster.points.toFixed(3)}
-                                    <Text style={styles.summaryOutOf}> / 48</Text>
-                                </Text>
-                                <Text style={styles.summaryText}>
-                                    Cluster subjects:{' '}
-                                    {cluster.subjects.map(kcseSubjectName).join(', ')}
-                                </Text>
-                            </>
-                        ) : (
-                            <Text style={[styles.summaryText, { color: C.warn }]}>
-                                {cluster.missing
-                                    ? `This programme needs ${cluster.missing}, which is not on your results.`
-                                    : 'Complete your subject grades to calculate cluster points.'}
-                            </Text>
-                        )
-                    )}
-                    <Text style={[styles.summaryText, styles.summaryQualify]}>
-                        {qualifiedCount > 0
-                            ? `You qualify for ${qualifiedCount} of ${rows.length} institutions`
-                            : `Your results are below the requirement at all ${rows.length} institutions`}
-                        {meanGrade ? ` · mean grade ${meanGrade}` : ''}
+            <View style={styles.header}>
+                <Ionicons name="business-outline" size={17} color={C.accent} />
+                <Text style={styles.headerText}>Institutions offering this programme</Text>
+                <View style={styles.countPill}>
+                    <Text style={styles.countText}>
+                        {eligibleInstitutions.length}
                     </Text>
                 </View>
-            )}
+            </View>
+
+            <Text style={styles.programmeCode}>
+                {programme.course_code} · {programme.qualification_level}
+            </Text>
 
             {isCbc && (
-                <Text style={styles.cbcNote}>
-                    Entry is decided after your final Senior School exams.
-                    These institutions offer this course today.
+                <Text style={styles.noteText}>
+                    KCSE admission requirements cannot be assessed from KJSEA results. Your Senior School KCSE results will be needed.
+                </Text>
+            )}
+            {!kcseGrades && !isCbc && (
+                <Text style={styles.noteText}>
+                    Enter your KCSE subject grades to check verified admission requirements.
+                </Text>
+            )}
+            {!hasVerifiedRequirements && !isCbc && (
+                <Text style={styles.noteText}>
+                    Verified programme-specific entry requirements are not yet available, so institutions are not labelled as eligible.
+                </Text>
+            )}
+            {hasVerifiedRequirements && kcseGrades && !eligible && !isCbc && (
+                <Text style={styles.noteText}>
+                    Your recorded grades do not meet all published minimum requirements for this programme.
                 </Text>
             )}
 
-            {visible.map(({ institution, check }) => (
-                <View key={institution.id} style={styles.item}>
-                    <View style={styles.itemIcon}>
-                        <Ionicons
-                            name={TYPE_ICON[institution.type]}
-                            size={18}
-                            color={C.accent}
-                        />
-                    </View>
-                    <View style={styles.itemBody}>
-                        <Text style={styles.itemName}>{institution.name}</Text>
-                        <Text style={styles.itemMeta}>
-                            {institution.type} · {institution.county}
-                            {check?.cutoff != null
-                                ? ` · cut-off ${check.cutoff.toFixed(3)}`
-                                : ''}
-                        </Text>
-                    </View>
-                    {check && <QualifyBadge check={check} />}
-                </View>
-            ))}
-
-            {rows.length > INITIAL_COUNT && (
-                <Pressable
-                    onPress={() => setExpanded((value) => !value)}
-                    style={styles.moreButton}
-                    hitSlop={6}
-                >
-                    <Text style={styles.moreText}>
-                        {expanded ? 'Show fewer' : `Show all ${rows.length} institutions`}
+            {kcseGrades && (
+                <View style={styles.summary}>
+                    <Text style={styles.summaryLabel}>YOUR KCSE RESULTS</Text>
+                    <Text style={styles.summaryText}>
+                        Mean grade entered/calculated: {meanGrade ?? 'Not available'}
                     </Text>
-                    <Ionicons
-                        name={expanded ? 'chevron-up' : 'chevron-down'}
-                        size={15}
-                        color={C.accent}
-                    />
-                </Pressable>
-            )}
 
-            <Text style={styles.disclaimer}>
-                {details.placement}. Sample listing and sample cut-off points:
-                confirm programmes, cut-offs and intakes with KUCCPS or the
-                institution.
-            </Text>
-        </View>
-    );
-}
-
-function QualifyBadge({ check }: { check: PlacementCheck }) {
-    const good = check.qualifies;
-    const label = good
-        ? 'Qualify'
-        : check.margin != null && check.margin < 0
-            ? `−${Math.abs(check.margin).toFixed(1)}`
-            : 'Below';
-
-    return (
-        <View style={[styles.badge, { backgroundColor: good ? C.goodBg : C.warnBg }]}>
-            <Ionicons
-                name={good ? 'checkmark-circle' : 'alert-circle-outline'}
-                size={12}
-                color={good ? C.good : C.warn}
-            />
-            <Text style={[styles.badgeText, { color: good ? C.good : C.warn }]}>
-                {label}
-            </Text>
-        </View>
-    );
-}
-
-function SectionHeader({ count }: { count: number | null }) {
-    return (
-        <View style={styles.header}>
-            <Ionicons name="business-outline" size={17} color={C.accent} />
-            <Text style={styles.headerText}>Where you can study this</Text>
-            {count !== null && (
-                <View style={styles.countPill}>
-                    <Text style={styles.countText}>{count}</Text>
+                    <Text style={styles.summaryText}>
+                        {eligible
+                            ? 'Your recorded grades meet the published minimum requirements for this programme.'
+                            : 'Eligibility is not confirmed from your recorded grades.'}
+                    </Text>
                 </View>
             )}
-        </View>
-    );
-}
 
-function Fact({
-    icon,
-    label,
-}: {
-    icon: keyof typeof Ionicons.glyphMap;
-    label: string;
-}) {
-    return (
-        <View style={styles.fact}>
-            <Ionicons name={icon} size={12} color={C.muted} />
-            <Text style={styles.factText}>{label}</Text>
+            {eligibleInstitutions.length === 0 ? (
+                <View style={styles.noteBox}>
+                    <Ionicons name="alert-circle-outline" size={19} color={C.warn} />
+                    <Text style={styles.noteText}>
+                        No institution is shown as eligible because the published requirements have not been met or cannot yet be verified.
+                    </Text>
+                </View>
+            ) : (
+                eligibleInstitutions.map((item, index) => (
+                    <View
+                        key={`${programme.course_code}-${displayValue(item.registration_number) || index}`}
+                        style={styles.item}
+                    >
+                        <View style={styles.itemIcon}>
+                            <Ionicons name="school-outline" size={18} color={C.accent} />
+                        </View>
+                        <View style={styles.itemBody}>
+                            <Text style={styles.itemName}>{institutionName(item)}</Text>
+
+                            {!!item.county && (
+                                <Text style={styles.itemMeta}>
+                                    County: {displayValue(item.county)}
+                                </Text>
+                            )}
+
+                            {!!item.registration_number && (
+                                <Text style={styles.itemMeta}>
+                                    Registration: {displayValue(item.registration_number)}
+                                </Text>
+                            )}
+
+                            {!!item.category && (
+                                <Text style={styles.itemMeta}>
+                                    Category: {displayValue(item.category)}
+                                </Text>
+                            )}
+
+                            {!!item.type && (
+                                <Text style={styles.itemMeta}>
+                                    Type: {displayValue(item.type)}
+                                </Text>
+                            )}
+
+                            {!!item.licence_expiry && (
+                                <Text style={styles.itemMeta}>
+                                    Licence expiry: {displayValue(item.licence_expiry)}
+                                </Text>
+                            )}
+                        </View>
+                    </View>
+                ))
+            )}
+
+            <View style={styles.noteBox}>
+                <Ionicons name="information-circle-outline" size={19} color={C.accent} />
+                <Text style={styles.noteText}>
+                    These institutions offer the programme and are shown because your recorded grades meet the published minimum academic requirements. Final admission remains subject to placement competition, available capacity and confirmation by the institution.
+                </Text>
+            </View>
+
+            <Text style={styles.source}>
+                Source: {programme.source_name || 'Official source'} ·
+                {' '}Record checked: {programme.verified_at
+                    ? new Date(programme.verified_at).toLocaleDateString()
+                    : 'Date not supplied'}
+            </Text>
         </View>
     );
 }
 
 const styles = StyleSheet.create({
     wrapper: {
-        marginTop: 16,
+        marginTop: 10,
         backgroundColor: C.card,
         borderRadius: 18,
         borderWidth: 1,
         borderColor: C.border,
-        padding: 16,
+        padding: 13,
     },
-    header: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10 },
+    header: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 8 },
     headerText: {
         flex: 1,
         color: C.text,
-        fontSize: 16,
+        fontSize: 14,
         fontFamily: 'Poppins_600SemiBold',
     },
-    countPill: {
-        backgroundColor: C.raised,
-        borderRadius: 10,
-        paddingHorizontal: 9,
-        paddingVertical: 2,
-    },
+    countPill: { backgroundColor: C.raised, borderRadius: 10, paddingHorizontal: 9, paddingVertical: 2 },
     countText: { color: C.accent, fontSize: 12, fontFamily: 'Poppins_600SemiBold' },
-    factsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 },
-    fact: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 4,
-        backgroundColor: C.raised,
-        borderRadius: 8,
-        paddingHorizontal: 8,
-        paddingVertical: 5,
-    },
-    factText: { color: C.muted, fontSize: 11, fontFamily: 'Poppins_500Medium' },
-    summary: {
-        backgroundColor: C.raised,
-        borderRadius: 14,
-        padding: 13,
-        marginBottom: 6,
-    },
-    summaryLabel: {
-        color: C.accent,
-        fontSize: 10,
-        letterSpacing: 1.2,
-        fontFamily: 'Poppins_600SemiBold',
-    },
-    summaryValue: {
-        color: C.text,
-        fontSize: 26,
-        marginTop: 2,
-        fontFamily: 'Poppins_600SemiBold',
-    },
-    summaryOutOf: { color: C.muted, fontSize: 14, fontFamily: 'Poppins_400Regular' },
-    summaryText: {
-        color: C.muted,
-        fontSize: 11,
-        lineHeight: 16,
-        fontFamily: 'Poppins_400Regular',
-    },
-    summaryQualify: { color: C.text, marginTop: 6, fontFamily: 'Poppins_500Medium' },
-    cbcNote: {
-        color: C.muted,
-        fontSize: 11,
-        lineHeight: 16,
-        marginBottom: 6,
-        fontFamily: 'Poppins_400Regular',
-    },
-    item: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingVertical: 10,
-        borderTopWidth: 1,
-        borderTopColor: C.divider,
-    },
+    programmeCode: { color: C.muted, fontSize: 10, marginBottom: 8, fontFamily: 'Poppins_500Medium' },
+    summary: { backgroundColor: C.raised, borderRadius: 14, padding: 12, marginBottom: 10 },
+    summaryLabel: { color: C.accent, fontSize: 10, letterSpacing: 1.2, fontFamily: 'Poppins_600SemiBold' },
+    summaryValue: { color: C.text, fontSize: 24, marginTop: 2, fontFamily: 'Poppins_600SemiBold' },
+    summaryOutOf: { color: C.muted, fontSize: 13, fontFamily: 'Poppins_400Regular' },
+    summaryText: { color: C.muted, fontSize: 11, lineHeight: 16, fontFamily: 'Poppins_400Regular' },
+    item: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 10, borderTopWidth: 1, borderTopColor: C.divider },
     itemIcon: {
-        width: 36,
-        height: 36,
-        borderRadius: 11,
-        backgroundColor: C.raised,
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginRight: 11,
+        width: 34, height: 34, borderRadius: 10, backgroundColor: C.raised,
+        alignItems: 'center', justifyContent: 'center', marginRight: 10,
     },
-    itemBody: { flex: 1, marginRight: 8 },
-    itemName: {
-        color: C.text,
-        fontSize: 13,
-        lineHeight: 18,
-        fontFamily: 'Poppins_500Medium',
-    },
-    itemMeta: {
-        color: C.muted,
-        fontSize: 11,
-        marginTop: 1,
-        fontFamily: 'Poppins_400Regular',
-    },
-    badge: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 3,
-        borderRadius: 999,
-        paddingHorizontal: 8,
-        paddingVertical: 3,
-    },
-    badgeText: { fontSize: 11, fontFamily: 'Poppins_600SemiBold' },
-    moreButton: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 4,
-        paddingVertical: 10,
-        borderTopWidth: 1,
-        borderTopColor: C.divider,
-    },
-    moreText: { color: C.accent, fontSize: 12, fontFamily: 'Poppins_600SemiBold' },
-    noteBox: {
-        flexDirection: 'row',
-        gap: 10,
-        backgroundColor: C.raised,
-        borderRadius: 14,
-        padding: 12,
-    },
-    noteText: {
-        flex: 1,
-        color: C.muted,
-        fontSize: 12,
-        lineHeight: 18,
-        fontFamily: 'Poppins_400Regular',
-    },
-    disclaimer: {
-        color: C.muted,
-        fontSize: 10,
-        lineHeight: 15,
-        marginTop: 8,
-        fontFamily: 'Poppins_400Regular',
-    },
+    itemBody: { flex: 1 },
+    itemName: { color: C.text, fontSize: 12, lineHeight: 18, fontFamily: 'Poppins_600SemiBold' },
+    itemMeta: { color: C.muted, fontSize: 10, marginTop: 2, fontFamily: 'Poppins_400Regular' },
+    noteBox: { flexDirection: 'row', gap: 9, backgroundColor: C.raised, borderRadius: 13, padding: 11, marginTop: 9 },
+    noteText: { flex: 1, color: C.muted, fontSize: 11, lineHeight: 17, fontFamily: 'Poppins_400Regular' },
+    source: { color: C.muted, fontSize: 9, marginTop: 10, fontFamily: 'Poppins_400Regular' },
 });

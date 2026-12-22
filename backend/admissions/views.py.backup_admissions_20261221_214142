@@ -1,0 +1,39 @@
+from django.db.models import Q
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework import status
+from .models import TVETProgramme
+from .serializers import TVETProgrammeSerializer
+
+@api_view(["GET"])
+def programme_list(request):
+    qs = TVETProgramme.objects.all()
+    search = request.query_params.get("search", "").strip()
+    level = request.query_params.get("level", "").strip()
+    if search:
+        qs = qs.filter(
+            Q(course_name__icontains=search) |
+            Q(course_code__icontains=search) |
+            Q(examining_body__icontains=search)
+        )
+    if level:
+        qs = qs.filter(qualification_level__icontains=level)
+    page = max(int(request.query_params.get("page", "1")), 1)
+    page_size = min(max(int(request.query_params.get("page_size", "25")), 1), 100)
+    total = qs.count()
+    start = (page - 1) * page_size
+    return Response({
+        "count": total,
+        "page": page,
+        "page_size": page_size,
+        "source": "TVETA official approved TVET courses directory",
+        "results": TVETProgrammeSerializer(qs[start:start + page_size], many=True).data,
+    })
+
+@api_view(["GET"])
+def programme_detail(request, course_code):
+    try:
+        programme = TVETProgramme.objects.get(course_code__iexact=course_code)
+    except TVETProgramme.DoesNotExist:
+        return Response({"error": "Programme not found."}, status=status.HTTP_404_NOT_FOUND)
+    return Response(TVETProgrammeSerializer(programme).data)
